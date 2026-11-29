@@ -888,6 +888,15 @@
         .tool-box + .tool-box { margin-top: 1.5rem; }
         .embed-wrap { margin-top: 1.25rem; }
         .embed-wrap iframe { display: block; border-radius: 0.6rem; background: var(--surface-alt); }
+        .embed-fallback[hidden], .embed-wrap iframe[hidden] { display: none; }
+        .embed-fallback {
+            max-width: 360px;
+            padding: 1.5rem;
+            border: 1px dashed var(--border-strong);
+            border-radius: 0.6rem;
+            background: var(--surface-alt);
+        }
+        .embed-fallback p { margin: 0 0 1rem; color: var(--text-secondary); }
         .wip-badge {
             display: inline-block;
             vertical-align: middle;
@@ -1475,9 +1484,24 @@
                             <h3>Breathe Accra air quality</h3>
                         </div>
                     </div>
-                    <div class="embed-wrap">
+                    <div class="embed-wrap" id="breathe-embed">
                         <iframe title="Breathe Accra air quality" src="http://69.163.249.46:8030/widgets/embed/5ba5ce0f-adf0-4013-843e-470a95b79f64" style="border:none;width:360px;max-width:100%;height:400px;" loading="lazy"></iframe>
+                        <div class="embed-fallback" hidden>
+                            <p>Live air quality readings from the Breathe Accra monitoring network.</p>
+                            <a href="http://69.163.249.46:8030/widgets/embed/5ba5ce0f-adf0-4013-843e-470a95b79f64" target="_blank" rel="noopener" class="btn btn-primary">Open live widget &rarr;</a>
+                        </div>
                     </div>
+                    <script>
+                        /* The widget server is HTTP-only. Browsers block HTTP frames on HTTPS pages,
+                           so on HTTPS show a link that opens the widget in a new tab instead. */
+                        (function () {
+                            if (location.protocol !== 'https:') return;
+                            var box = document.getElementById('breathe-embed');
+                            if (!box) return;
+                            box.querySelector('iframe').hidden = true;
+                            box.querySelector('.embed-fallback').hidden = false;
+                        })();
+                    </script>
                 </article>
 
                 <article class="tool-box tool-box-wip">
