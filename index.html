@@ -66,189 +66,59 @@
 
     <style>
         :root {
-            --bg: #FAF9F7;
-            --surface: #FFFFFF;
-            --surface-alt: #F3F1EC;
-            --text: #161817;
-            --text-secondary: #4B524E;
-            --muted: #6C7470;
-            --border: #E5E2DA;
-            --border-strong: #D0CCC0;
-            --accent: #14533C;
-            --accent-hover: #0E3E2C;
-            --accent-light: #3A8A68;
-            --accent-soft: rgba(20, 83, 60, 0.08);
-            --on-accent: #FFFFFF;
-            --font-serif: 'Old Standard TT', Georgia, 'Times New Roman', serif;
-            --font-sans: 'Old Standard TT', Georgia, 'Times New Roman', serif;
-            --font-mono: 'Old Standard TT', Georgia, 'Times New Roman', serif;
+            --bg: #FFFFFF;
+            --text: #111111;
+            --text-2: #4A4A47;
+            --muted: #767672;
+            --border: #E7E7E3;
+            --accent: #14513A;
+            --accent-2: #3A8A68;
+            --font: 'Old Standard TT', Georgia, 'Times New Roman', serif;
         }
-
         @media (prefers-color-scheme: dark) {
             :root:not([data-theme="light"]) {
-                --bg: #101211;
-                --surface: #171A18;
-                --surface-alt: #1E2220;
-                --text: #F2F3F2;
-                --text-secondary: #B8C0BC;
-                --muted: #8B9490;
-                --border: #262B28;
-                --border-strong: #373E3A;
-                --accent: #5BC497;
-                --accent-hover: #79D4AD;
-                --accent-light: #8FDDBB;
-                --accent-soft: rgba(91, 196, 151, 0.12);
-                --on-accent: #0B1611;
+                --bg: #101211; --text: #F3F3F0; --text-2: #BDC2BE; --muted: #8C928E;
+                --border: #272B29; --accent: #79D4AD; --accent-2: #8FDDBB;
             }
         }
-
         :root[data-theme="dark"] {
-            --bg: #101211;
-            --surface: #171A18;
-            --surface-alt: #1E2220;
-            --text: #F2F3F2;
-            --text-secondary: #B8C0BC;
-            --muted: #8B9490;
-            --border: #262B28;
-            --border-strong: #373E3A;
-            --accent: #5BC497;
-            --accent-hover: #79D4AD;
-                --accent-light: #8FDDBB;
-            --accent-soft: rgba(91, 196, 151, 0.12);
-            --on-accent: #0B1611;
+            --bg: #101211; --text: #F3F3F0; --text-2: #BDC2BE; --muted: #8C928E;
+            --border: #272B29; --accent: #79D4AD; --accent-2: #8FDDBB;
         }
 
         *, *::before, *::after { box-sizing: border-box; }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 5.5rem;
-        }
-
+        html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
         body {
             margin: 0;
-            font-family: var(--font-sans);
-            font-size: 1rem;
+            font-family: var(--font);
+            font-size: 1.08rem;
             line-height: 1.7;
-            background: var(--bg);
             color: var(--text);
+            background: var(--bg);
             -webkit-font-smoothing: antialiased;
         }
+        img { max-width: 100%; display: block; }
+        a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+        a:hover { color: var(--text); }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
 
-        img { max-width: 100%; height: auto; display: block; }
-
-        a {
-            color: var(--accent);
-            text-underline-offset: 3px;
-            text-decoration-thickness: 1px;
-            transition: color 0.15s ease;
-        }
-        a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
-        a:focus-visible, button:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
-            border-radius: 4px;
-        }
-
-        h1, h2, h3, h4 { margin: 0; color: var(--text); }
-        p { margin: 0 0 1rem; }
-        p:last-child { margin-bottom: 0; }
-
-        .skip-link {
-            position: absolute;
-            left: -999px;
-            top: 0;
-            background: var(--accent);
-            color: var(--on-accent);
-            padding: 0.5rem 1rem;
-            z-index: 100;
-            font-weight: 600;
-        }
+        .skip-link { position: absolute; left: -999px; top: 0; background: var(--text); color: var(--bg); padding: 0.5rem 1rem; z-index: 100; }
         .skip-link:focus { left: 0; }
 
-        /* ───────── Widescreen Container ───────── */
-        .container {
-            width: 100%;
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 0 clamp(1.25rem, 4vw, 3rem);
-        }
-
-        /* ───────── Sticky Top Navigation ───────── */
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            background: color-mix(in srgb, var(--bg) 92%, transparent);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.5rem;
-            min-height: 4rem;
-        }
-
-        .brand {
-            font-family: var(--font-serif);
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--text);
-            text-decoration: none;
-            letter-spacing: -0.01em;
-            white-space: nowrap;
-        }
-
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            min-width: 0;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
+        /* Header */
+        .site-header { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--border); }
+        .site-header .wrap { max-width: 64rem; }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 3.5rem; }
+        .brand { font-weight: 700; color: var(--text); text-decoration: none; white-space: nowrap; }
+        .nav-right { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+        .nav-links { display: flex; gap: 1.25rem; overflow-x: auto; scrollbar-width: none; }
         .nav-links::-webkit-scrollbar { display: none; }
-
-        .nav-links a {
-            font-size: 0.88rem;
-            font-weight: 500;
-            color: var(--muted);
-            text-decoration: none;
-            white-space: nowrap;
-            padding: 0.25rem 0;
-            border-bottom: 2px solid transparent;
-            transition: color 0.15s, border-color 0.15s;
-        }
-        .nav-links a:hover { color: var(--text); }
-        .nav-links a.active {
-            color: var(--accent);
-            border-bottom-color: var(--accent);
-            font-weight: 600;
-        }
-
+        .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text); }
         .theme-btn {
-            flex-shrink: 0;
-            cursor: pointer;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            width: 2.25rem;
-            height: 2.25rem;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: border-color 0.15s, color 0.15s;
+            flex-shrink: 0; width: 2rem; height: 2rem; display: grid; place-items: center;
+            border: 1px solid var(--border); border-radius: 50%; background: none; color: var(--text-2); cursor: pointer;
         }
         .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
         .theme-btn svg { width: 1rem; height: 1rem; }
@@ -260,875 +130,98 @@
             :root:not([data-theme="light"]) .icon-moon { display: none; }
         }
 
-        /* ───────── Flowing Sections ───────── */
-        main section {
-            padding: clamp(3rem, 5vw, 4.5rem) 0;
-            border-bottom: 1px solid var(--border);
-        }
-        main section:last-of-type { border-bottom: none; }
-
-        .section-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-bottom: 2.25rem;
-        }
-
-        .eyebrow {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-        }
-
-        .section-title {
-            font-family: var(--font-serif);
-            font-size: clamp(1.85rem, 3vw, 2.5rem);
-            font-weight: 500;
-            letter-spacing: -0.02em;
-            line-height: 1.15;
-        }
-
-        .section-note {
-            font-size: 0.92rem;
-            color: var(--muted);
-            margin: 0;
-        }
-
-        /* ───────── Hero / About (Full-Width 2-Col Flow) ───────── */
-        .hero-section {
-            padding-top: clamp(3rem, 5vw, 4.5rem);
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2.5rem;
-            align-items: start;
-        }
-
-        @media (min-width: 960px) {
-            .hero-grid {
-                grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
-                gap: clamp(2.5rem, 5vw, 5rem);
-            }
-        }
-
-        .hero-headline {
-            font-family: var(--font-serif);
-            font-size: clamp(2.25rem, 4.2vw, 3.4rem);
-            font-weight: 500;
-            line-height: 1.12;
-            letter-spacing: -0.025em;
-            margin-bottom: 1.75rem;
-        }
-        .hero-headline em {
-            font-style: italic;
-            color: var(--accent);
-        }
-
-        .bio-text {
-            color: var(--text-secondary);
-            font-size: 1.05rem;
-            line-height: 1.78;
-            max-width: 68ch;
-        }
-        .bio-text p { margin-bottom: 1.2rem; }
-        .bio-text p:last-child { margin-bottom: 0; }
-
-        .profile-panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 1.75rem;
-        }
-
-        .profile-top {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 1.15rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .avatar-wrap {
-            width: 100%;
-            max-width: 24rem;
-            aspect-ratio: 1 / 1;
-            border-radius: 0.85rem;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            background: var(--surface-alt);
-        }
-        .avatar-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .hero-name {
-            font-family: var(--font-serif);
-            font-size: 1.65rem;
-            font-weight: 600;
-            line-height: 1.18;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.3rem;
-        }
-
-        .hero-role {
-            font-size: 0.92rem;
-            color: var(--text-secondary);
-            line-height: 1.45;
-            margin: 0;
-        }
-
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            font-weight: 500;
-            color: var(--accent);
-            background: var(--accent-soft);
-            padding: 0.35rem 0.85rem;
-            border-radius: 999px;
-            margin-bottom: 1.35rem;
-        }
-        .status-pill::before {
-            content: "";
-            width: 0.45rem;
-            height: 0.45rem;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-
-        .action-bar {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.65rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            padding: 0.65rem 1rem;
-            border-radius: 0.55rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            border: 1px solid var(--border-strong);
-            transition: background 0.15s, border-color 0.15s, transform 0.15s;
-        }
-        .btn:hover { transform: translateY(-1px); text-decoration: none; }
-
-        .btn-primary {
-            background: var(--accent);
-            color: var(--on-accent);
-            border-color: var(--accent);
-        }
-        .btn-primary:hover {
-            background: var(--accent-hover);
-            border-color: var(--accent-hover);
-            color: var(--on-accent);
-        }
-
-        .btn-secondary {
-            background: var(--surface-alt);
-            color: var(--text);
-        }
-        .btn-secondary:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .profile-block { margin-top: 1.5rem; padding-top: 1.35rem; border-top: 1px solid var(--border); }
-        .block-label {
-            font-size: 0.8rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--accent-light);
-            margin: 0 0 0.85rem;
-        }
-        .open-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem 1.15rem;
-        }
-        .open-list li {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--accent);
-        }
-        .open-list svg { width: 1rem; height: 1rem; flex-shrink: 0; }
-
-        .social-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        /* Hero */
+        .hero { padding: 4.5rem 0 3rem; }
+        .hero-top { display: flex; align-items: center; gap: 1.75rem; margin-bottom: 1.75rem; }
+        .avatar { width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
+        h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.7rem); line-height: 1.15; font-weight: 700; color: var(--text); }
+        .tagline { margin: 0.5rem 0 0; color: var(--accent-2); font-size: 1.02rem; }
+        .hero p { margin: 0 0 1.1rem; color: var(--text-2); }
+        .hero-link { font-weight: 700; }
+        .open-to { margin-top: 2rem; }
+        .label { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-2); margin: 0 0 0.7rem; }
+        .open-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+        .open-list li { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.97rem; color: var(--text); }
+        .open-list svg { width: 1rem; height: 1rem; color: var(--accent); flex-shrink: 0; }
+        .social-links { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
         .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 3rem;
-            height: 3rem;
-            background: var(--surface);
-            border: 1px solid var(--border-strong);
-            border-radius: 0.5rem;
-            transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+            display: grid; place-items: center; width: 2.6rem; height: 2.6rem;
+            border: 1px solid var(--border); border-radius: 50%; transition: border-color .15s, transform .15s;
         }
-        .social-links a:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
-        .social-links svg { width: 1.5rem; height: 1.5rem; }
-        .soc-mail { color: #EA4335; }
-        .soc-li { color: #0A66C2; }
-        .soc-x, .soc-gh { color: var(--text); }
-        .soc-orcid { color: #A6CE39; }
+        .social-links a:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .social-links svg { width: 1.25rem; height: 1.25rem; }
+        .soc-mail { color: #EA4335; } .soc-li { color: #0A66C2; }
+        .soc-x, .soc-gh { color: var(--text); } .soc-orcid { color: #A6CE39; }
 
-        /* ───────── Media / Documentary ───────── */
-        .media-layout {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2.25rem;
-            align-items: start;
-        }
+        /* Sections */
+        section { padding: 3rem 0; border-top: 1px solid var(--border); }
+        h2 { margin: 0 0 1.5rem; font-size: 1.65rem; line-height: 1.25; font-weight: 700; color: var(--text); }
+        h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; font-weight: 700; color: var(--text); }
+        .note { color: var(--muted); font-size: 0.92rem; margin: -1rem 0 1.5rem; }
+        .prose p { margin: 0 0 1.1rem; color: var(--text-2); }
 
-        @media (min-width: 900px) {
-            .media-layout {
-                grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-                gap: 3rem;
-            }
-        }
+        .entry { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.5rem 1.75rem; padding: 1.15rem 0; }
+        .entry + .entry { border-top: 1px solid var(--border); }
+        .meta { color: var(--accent-2); font-size: 0.95rem; line-height: 1.5; padding-top: 0.15rem; }
+        .entry-body > * { margin: 0; }
+        .entry-body > * + * { margin-top: 0.4rem; }
+        .entry-body p { color: var(--text-2); }
+        .org { color: var(--accent-2); }
+        .authors { color: var(--text-2); font-size: 0.97rem; }
+        .authors strong, .list strong { color: var(--text); font-weight: 700; }
+        .more { font-weight: 700; font-size: 0.97rem; }
+        .list { margin: 0.6rem 0 0.4rem; padding-left: 1.1rem; color: var(--text-2); font-size: 0.97rem; }
+        .list li { margin-bottom: 0.4rem; }
 
-        .video-wrapper {
-            position: relative;
-            aspect-ratio: 16 / 9;
-            border-radius: 0.85rem;
-            overflow: hidden;
-            background: #000;
-            border: 1px solid var(--border);
-        }
-        .video-wrapper button {
-            all: unset;
-            cursor: pointer;
-            position: absolute;
-            inset: 0;
-            display: block;
-        }
-        .video-wrapper img,
-        .video-wrapper iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border: 0;
-        }
-        .play-btn {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 4.25rem;
-            height: 3rem;
-            transform: translate(-50%, -50%);
-            background: rgba(16, 20, 18, 0.82);
-            border-radius: 0.75rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.15s, transform 0.15s;
-        }
-        .video-wrapper button:hover .play-btn {
-            background: #CC0000;
-            transform: translate(-50%, -50%) scale(1.04);
-        }
-        .play-btn::after {
-            content: "";
-            border-style: solid;
-            border-width: 0.6rem 0 0.6rem 1.05rem;
-            border-color: transparent transparent transparent #FFFFFF;
-            margin-left: 0.2rem;
-        }
+        .thumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem !important; }
+        .thumbs img { height: 4.8rem; width: auto; border-radius: 3px; border: 1px solid var(--border); cursor: zoom-in; }
+        .thumbs img.contain { background: #fff; }
 
-        .media-meta {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            color: var(--accent);
-            margin-bottom: 0.35rem;
-            display: block;
-        }
-        .media-details h3 {
-            font-family: var(--font-serif);
-            font-size: 1.65rem;
-            font-weight: 500;
-            margin-bottom: 0.25rem;
-        }
-        .media-credit {
-            font-size: 0.92rem;
-            color: var(--muted);
-            margin-bottom: 0.9rem;
-        }
-        .media-desc {
-            color: var(--text-secondary);
-            margin-bottom: 1.15rem;
-        }
-        .inline-link {
-            font-size: 0.92rem;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-        .inline-link:hover { text-decoration: underline; }
+        .video { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; border-radius: 4px; overflow: hidden; margin-top: 0.8rem; }
+        .video button { all: unset; display: block; width: 100%; height: 100%; cursor: pointer; position: relative; }
+        .video img, .video iframe { width: 100%; height: 100%; object-fit: cover; border: 0; }
+        .play { position: absolute; inset: 0; margin: auto; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: rgba(255,255,255,0.92); }
+        .play::after { content: ""; position: absolute; left: 1.4rem; top: 1.05rem; border-left: 1.05rem solid #111; border-top: 0.7rem solid transparent; border-bottom: 0.7rem solid transparent; }
 
-        .quote-cards {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-        .quote-cards img {
-            width: 100%;
-            border-radius: 0.65rem;
-            border: 1px solid var(--border);
-            cursor: zoom-in;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-        .quote-cards img:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-        }
-
-        /* ───────── Publications (2-Column Grid on Widescreen) ───────── */
-        .pub-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.25rem;
-        }
-        @media (min-width: 860px) {
-            .pub-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 1.5rem;
-            }
-        }
-
-        .pub-item {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 0.85rem;
-            padding: 1.65rem 1.85rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: border-color 0.15s, transform 0.15s;
-        }
-        .pub-item:hover {
-            border-color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        .pub-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .pub-year {
-            font-family: var(--font-mono);
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: var(--accent);
-            background: var(--accent-soft);
-            padding: 0.2rem 0.6rem;
-            border-radius: 0.35rem;
-        }
-
-        .pub-journal {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            color: var(--muted);
-            text-align: right;
-        }
-
-        .pub-body h3 {
-            font-family: var(--font-serif);
-            font-size: 1.28rem;
-            font-weight: 500;
-            line-height: 1.35;
-            margin-bottom: 0.6rem;
-        }
-        .pub-authors {
-            font-size: 0.93rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.15rem;
-        }
-        .pub-authors strong {
-            color: var(--text);
-            font-weight: 600;
-        }
-
-        /* ───────── Talks ───────── */
-        .isee-feature {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 0.85rem;
-            padding: clamp(1.5rem, 3vw, 2.25rem);
-            margin-bottom: 2rem;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-            align-items: center;
-        }
-        @media (min-width: 960px) {
-            .isee-feature {
-                grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-                gap: 2.5rem;
-            }
-        }
-
-        .photo-strip {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.75rem;
-        }
-        .photo-strip img {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-            border-radius: 0.55rem;
-            border: 1px solid var(--border);
-            cursor: zoom-in;
-            background: var(--surface-alt);
-            transition: transform 0.15s, border-color 0.15s;
-        }
-        .photo-strip img:hover {
-            transform: scale(1.015);
-            border-color: var(--accent);
-        }
-
-        .isee-feature h3 {
-            font-family: var(--font-serif);
-            font-size: 1.55rem;
-            font-weight: 500;
-            margin-bottom: 0.85rem;
-        }
-        .isee-list {
-            padding-left: 1.2rem;
-            margin: 0 0 1.25rem;
-            color: var(--text-secondary);
-        }
-        .isee-list li {
-            margin-bottom: 0.55rem;
-            font-size: 0.95rem;
-        }
-        .isee-list strong {
-            color: var(--text);
-            font-weight: 600;
-        }
-
-        .talks-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.25rem;
-        }
-        @media (min-width: 640px) {
-            .talks-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        @media (min-width: 1080px) {
-            .talks-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        .talk-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 0.85rem;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: border-color 0.15s, transform 0.15s;
-        }
-        .talk-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-2px);
-        }
-        .talk-card img {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-            border-bottom: 1px solid var(--border);
-            background: var(--surface-alt);
-            cursor: zoom-in;
-        }
-        .talk-card img.contain { object-fit: contain; }
-        .talk-card-body {
-            padding: 1.35rem;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-        .talk-card h3 {
-            font-family: var(--font-serif);
-            font-size: 1.15rem;
-            font-weight: 500;
-            line-height: 1.32;
-            margin-bottom: 0.5rem;
-        }
-        .talk-card p {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            flex: 1;
-            margin-bottom: 1rem;
-        }
-
-        /* ───────── Research & Skills (3-Column Grid) ───────── */
-        .research-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-            margin-bottom: 2.25rem;
-        }
-        @media (min-width: 860px) {
-            .research-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        .research-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 0.85rem;
-            padding: 1.75rem;
-        }
-        .research-num {
-            font-family: var(--font-mono);
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: var(--accent);
-            margin-bottom: 0.75rem;
-            display: block;
-        }
-        .research-card h3 {
-            font-family: var(--font-serif);
-            font-size: 1.35rem;
-            font-weight: 500;
-            margin-bottom: 0.65rem;
-        }
-        .research-card p {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-        }
-
-        .stack-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.55rem;
-            padding: 1.25rem 1.5rem;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 0.85rem;
-        }
-        .stack-label {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--muted);
-            margin-right: 0.5rem;
-        }
-        .stack-chip {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            padding: 0.25rem 0.65rem;
-            border-radius: 0.4rem;
-            background: var(--surface-alt);
-            color: var(--text-secondary);
-            border: 1px solid var(--border);
-        }
-
-        /* ───────── Tools & Dashboards ───────── */
-        .tool-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 0.85rem;
-            padding: clamp(1.5rem, 3vw, 2.25rem);
-        }
-        .tool-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 1rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 1.75rem;
-        }
-        .tool-header h3 {
-            font-family: var(--font-serif);
-            font-size: 1.6rem;
-            font-weight: 500;
-        }
-        .tool-box + .tool-box { margin-top: 1.5rem; }
-        .embed-wrap { margin-top: 1.25rem; }
-        .embed-wrap iframe { display: block; border-radius: 0.6rem; background: var(--surface-alt); }
+        dl.facts { margin: 0.6rem 0 0; display: grid; grid-template-columns: 7rem 1fr; gap: 0.5rem 1rem; }
+        dl.facts dt { color: var(--accent-2); font-size: 0.95rem; }
+        dl.facts dd { margin: 0; color: var(--text-2); }
+        .wip { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); border: 1px dashed var(--accent); border-radius: 999px; padding: 0.1rem 0.55rem; margin-left: 0.4rem; vertical-align: middle; font-weight: 400; }
+        .embed-wrap { margin-top: 0.8rem; }
+        .embed-wrap iframe { display: block; border-radius: 4px; background: var(--border); }
         .embed-fallback[hidden], .embed-wrap iframe[hidden] { display: none; }
-        .embed-fallback {
-            max-width: 360px;
-            padding: 1.5rem;
-            border: 1px dashed var(--border-strong);
-            border-radius: 0.6rem;
-            background: var(--surface-alt);
-        }
-        .embed-fallback p { margin: 0 0 1rem; color: var(--text-secondary); }
-        .wip-badge {
-            display: inline-block;
-            vertical-align: middle;
-            margin-left: 0.5rem;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--accent);
-            background: var(--accent-soft);
-            border: 1px dashed var(--accent);
-            padding: 0.2rem 0.6rem;
-            border-radius: 999px;
-        }
-        .tool-box-wip { border-style: dashed; border-color: var(--border-strong); }
-        .tool-pillars {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.75rem;
-        }
-        @media (min-width: 768px) {
-            .tool-pillars {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 2.25rem;
-            }
-        }
-        .tool-pillars h4 {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-        }
-        .tool-pillars p {
-            font-size: 0.96rem;
-            color: var(--text-secondary);
-        }
+        .embed-fallback { max-width: 22rem; padding: 1.1rem 1.25rem; border: 1px dashed var(--border); border-radius: 4px; }
+        .embed-fallback p { margin: 0 0 0.6rem; }
 
-        /* ───────── Experience & Education (Side-by-Side) ───────── */
-        .career-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2.5rem;
-        }
-        @media (min-width: 900px) {
-            .career-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 3rem;
-            }
-        }
+        .stack { color: var(--text-2); margin-top: 1.25rem; font-size: 0.97rem; }
+        .stack b { color: var(--accent-2); font-weight: 400; margin-right: 0.4rem; }
 
-        .career-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
-        .career-item {
-            display: flex;
-            gap: 1.15rem;
-            align-items: flex-start;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 0.85rem;
-            padding: 1.5rem;
-        }
-        .career-logo {
-            width: 3rem;
-            height: 3rem;
-            flex-shrink: 0;
-            border-radius: 0.6rem;
-            background: #FFFFFF;
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.35rem;
-        }
-        .career-logo img {
-            max-height: 100%;
-            object-fit: contain;
-        }
-        .career-item h3 {
-            font-family: var(--font-serif);
-            font-size: 1.25rem;
-            font-weight: 500;
-            margin-bottom: 0.2rem;
-        }
-        .career-org {
-            font-size: 0.92rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            margin-bottom: 0.5rem;
-        }
-        .career-desc {
-            font-size: 0.94rem;
-            color: var(--text-secondary);
-        }
+        .contact-links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; margin-top: 1rem; font-weight: 700; }
 
-        /* ───────── Contact & Footer ───────── */
-        .contact-section {
-            padding: clamp(3rem, 5vw, 4.5rem) 0;
-        }
-        .contact-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 0.85rem;
-            padding: clamp(2rem, 4vw, 3rem);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2rem;
-        }
-        .contact-copy {
-            max-width: 58ch;
-        }
-        .contact-box h2 {
-            font-family: var(--font-serif);
-            font-size: clamp(1.85rem, 3vw, 2.4rem);
-            font-weight: 500;
-            margin-bottom: 0.75rem;
-        }
-        .contact-box p {
-            color: var(--text-secondary);
-            font-size: 1.02rem;
-        }
-        .contact-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.85rem;
-        }
+        footer { border-top: 1px solid var(--border); padding: 1.75rem 0 3rem; color: var(--muted); font-size: 0.92rem; }
+        .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+        footer a { color: var(--muted); }
 
-        .site-footer {
-            border-top: 1px solid var(--border);
-            padding: 2rem 0 3rem;
-            font-size: 0.88rem;
-            color: var(--muted);
-        }
-        .footer-inner {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        /* ───────── Lightbox ───────── */
-        #lightbox {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            background: rgba(10, 12, 11, 0.9);
-            padding: 1.5rem;
-            cursor: zoom-out;
-        }
+        #lightbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.88); padding: 1.5rem; cursor: zoom-out; }
         #lightbox.open { display: flex; }
-        #lightbox img {
-            max-width: 100%;
-            max-height: 92vh;
-            border-radius: 0.5rem;
-        }
+        #lightbox img { max-height: 100%; max-width: 100%; object-fit: contain; }
 
-        /* ───────── Typography: Old Standard TT, bold + accent for headings and dates ───────── */
-        body { font-size: 1.05rem; }
-        .section-title,
-        .hero-headline,
-        .hero-name,
-        .brand,
-        .media-details h3,
-        .pub-body h3,
-        .isee-feature h3,
-        .talk-card h3,
-        .research-card h3,
-        .tool-header h3,
-        .career-item h3,
-        .contact-box h2 {
-            font-weight: 700;
-            color: var(--text);
+        @media (max-width: 640px) {
+            .entry { grid-template-columns: 1fr; gap: 0.15rem; }
+            .hero-top { flex-direction: column; align-items: flex-start; }
+            dl.facts { grid-template-columns: 1fr; gap: 0.1rem; }
+            dl.facts dd { margin-bottom: 0.6rem; }
+            .brand { font-size: 0.95rem; }
         }
-        .hero-headline em { font-style: italic; font-weight: 700; color: var(--accent); }
-        .pub-year,
-        .tool-pillars h4 {
-            font-weight: 700;
-            color: var(--accent);
-        }
-        /* Secondary text: lighter weight, lighter accent */
-        .eyebrow,
-        .media-meta,
-        .pub-journal,
-        .research-num,
-        .career-org,
-        .media-credit,
-        .stack-label {
-            font-weight: 400;
-            color: var(--accent-light);
-        }
-        .eyebrow { letter-spacing: 0.12em; }
-        .eyebrow { font-size: 0.85rem; }
-        .media-meta { font-size: 0.92rem; }
-        .pub-year { font-size: 0.95rem; }
-        .pub-journal { font-size: 0.92rem; }
-        .research-num, .tool-pillars h4, .stack-label { font-size: 0.88rem; }
-        .stack-chip, .status-pill { font-size: 0.88rem; }
-        .wip-badge { font-weight: 700; font-size: 0.78rem; }
-        .nav-links a { font-size: 0.98rem; }
-        .nav-links a.active { font-weight: 700; }
-        .pub-body h3 { font-size: 1.35rem; }
-        .talk-card h3 { font-size: 1.22rem; }
-        .btn { font-weight: 700; }
-        .pub-authors strong, .isee-list strong { font-weight: 700; color: var(--text); }
-        .inline-link { font-weight: 400; }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            * { transition: none !important; }
-        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
     </style>
 </head>
-
 <body>
     <a href="#main" class="skip-link">Skip to content</a>
 
-    <!-- Single-Row Widescreen Top Navigation -->
     <header class="site-header">
-        <div class="container nav-inner">
-            <a href="#about" class="brand">Patrick Attey-Yeboah</a>
+        <div class="wrap nav-inner">
+            <a href="#top" class="brand">Patrick Attey-Yeboah</a>
             <div class="nav-right">
                 <nav class="nav-links" aria-label="Sections">
                     <a href="#about">About</a>
@@ -1138,7 +231,7 @@
                     <a href="#research">Research</a>
                     <a href="#tools">Tools</a>
                     <a href="#experience">Experience</a>
-                    <a href="#contact">Contact</a>
+                    <a href="#contact">Contacts</a>
                 </nav>
                 <button class="theme-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
                     <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
@@ -1149,477 +242,314 @@
     </header>
 
     <main id="main">
-        <div class="container">
+        <div class="wrap">
 
-            <!-- HERO & ABOUT -->
-            <section id="about" class="hero-section">
-                <div class="hero-grid">
+            <section id="top" class="hero" style="border-top:0">
+                <div class="hero-top">
+                    <img class="avatar" src="img/avatar.webp" width="480" height="480" alt="Patrick Attey-Yeboah" fetchpriority="high">
                     <div>
-                        <h2 class="hero-headline">Air pollution, child health &amp; <em>spatial data science</em> in Sub-Saharan Africa.</h2>
-
-                        <div class="bio-text">
-                            <p>
-                                I hold an MPhil in Epidemiology from the Biomedical Sciences Department at the
-                                University of Cape Coast, where I worked under the
-                                <a href="https://dsi-africa.org/project/30" target="_blank" rel="noopener">DICE Project</a>
-                                within the NIH DS-I Africa consortium led by
-                                <a href="https://directory.ucc.edu.gh/p/adeladza-kofi-amegah?tab=profile" target="_blank" rel="noopener">Prof. Kofi Amegah</a>.
-                                My work sits at the intersection of environmental epidemiology, spatial statistics,
-                                and child health in Sub-Saharan Africa.
-                            </p>
-                            <p>
-                                Within the DICE Project, I contribute to research examining the spatial variability in
-                                the health impacts of ambient PM2.5 exposure across SSA, including the modifying roles
-                                of neighbourhood greenness and nutrition. I am also involved in developing
-                                multi-temporal exposure models by integrating land use regression approaches with
-                                ground and mobile monitoring data.
-                            </p>
-                            <p>
-                                Methodologically, I apply machine learning-based Land Use Regression models and
-                                Bayesian spatial techniques to investigate how air pollution influences child
-                                undernutrition and respiratory outcomes. On the applied side, I lead data management
-                                and support sensor network operations for the GhanaAQ and
-                                <a href="https://breatheaccra.org/" target="_blank" rel="noopener">Breathe Accra</a>
-                                projects, which monitor urban air quality across 13 districts in Greater Accra.
-                            </p>
-                        </div>
+                        <h1>Patrick Attey-Yeboah</h1>
+                        <p class="tagline">Environmental Epidemiologist | Data Scientist | Air Quality &amp; Child Health</p>
                     </div>
+                </div>
+                <p>
+                    I hold an MPhil in Epidemiology from the Biomedical Sciences Department at the
+                    University of Cape Coast, where I worked under the
+                    <a href="https://dsi-africa.org/project/30" target="_blank" rel="noopener">DICE Project</a>
+                    within the NIH DS-I Africa consortium led by
+                    <a href="https://directory.ucc.edu.gh/p/adeladza-kofi-amegah?tab=profile" target="_blank" rel="noopener">Prof. Kofi Amegah</a>.
+                    My work sits at the intersection of environmental epidemiology, spatial statistics,
+                    and child health in Sub-Saharan Africa.
+                </p>
+                <p><a href="#contact" class="hero-link">Contacts &darr;</a></p>
 
-                    <aside class="profile-panel" aria-label="Profile Summary">
-                        <div class="profile-top">
-                            <div class="avatar-wrap">
-                                <img src="img/avatar.webp" width="480" height="480" alt="Patrick Attey-Yeboah" fetchpriority="high">
-                            </div>
-                            <div>
-                                <h1 class="hero-name">Patrick Attey-Yeboah</h1>
-                            </div>
-                        </div>
-
-                        <div class="profile-block">
-                            <p class="block-label">Open to</p>
-                            <ul class="open-list">
+                <div class="open-to">
+                    <p class="label">Open to</p>
+                    <ul class="open-list">
                                 <li><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6"/><circle cx="17" cy="9" r="2.200"/><path d="M17 14c2.500 0 4.500 2 4.500 4.500"/></svg>Research Collaborations</li>
                                 <li><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg>Environmental Health Projects</li>
                                 <li><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12c0 4-4 7-9 7a10 10 0 01-3.500-.6L4 20l1.300-3.700C4.500 15 3 13.600 3 12c0-4 4-7 9-7s9 3 9 7z"/></svg>Speaking, Webinars &amp; Policy Engagement</li>
                             </ul>
-                        </div>
-
-                        <div class="profile-block">
-                            <p class="block-label">Connect</p>
-                            <div class="social-links">
+                </div>
+                <div class="social-links">
                             <a href="mailto:niiatteyyeboah@gmail.com" class="soc-mail" aria-label="Email" title="Email"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
                             <a href="https://www.linkedin.com/in/patrick-attey-yeboah-43926a153/" target="_blank" rel="noopener" class="soc-li" aria-label="LinkedIn" title="LinkedIn"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.535-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
                             <a href="https://x.com/attey_yeboah" target="_blank" rel="noopener" class="soc-x" aria-label="X / Twitter" title="X / Twitter"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.53 2H21.5l-7.19 8.21L23 22h-7.19l-5.7-6.51L3.47 22H-.5l7.64-8.73L1 2h7.19l5.19 5.93L17.53 2zm-2.13 17h2.38l-6.51-7.44-2.38 2.72L15.4 19zM6.6 4H4.22l6.51 7.44 2.38-2.72L6.6 4z"/></svg></a>
                             <a href="https://orcid.org/0009-0000-8179-521X" target="_blank" rel="noopener" class="soc-orcid" aria-label="ORCID" title="ORCID"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947-.947-.431-.947-.947.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c2.359 0 3.919-1.628 3.919-3.722 0-1.594-.947-3.722-3.9-3.722h-2.316z"/></svg></a>
                             <a href="https://github.com/niiattey" target="_blank" rel="noopener" class="soc-gh" aria-label="GitHub" title="GitHub"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
                             </div>
-                        </div>
-                    </aside>
+            </section>
+
+            <section id="about">
+                <h2>About</h2>
+                <div class="prose">
+                    <p>
+                        Within the DICE Project, I contribute to research examining the spatial variability in
+                        the health impacts of ambient PM2.5 exposure across SSA, including the modifying roles
+                        of neighbourhood greenness and nutrition. I am also involved in developing
+                        multi-temporal exposure models by integrating land use regression approaches with
+                        ground and mobile monitoring data.
+                    </p>
+                    <p>
+                        Methodologically, I apply machine learning-based Land Use Regression models and
+                        Bayesian spatial techniques to investigate how air pollution influences child
+                        undernutrition and respiratory outcomes. On the applied side, I lead data management
+                        and support sensor network operations for the GhanaAQ and
+                        <a href="https://breatheaccra.org/" target="_blank" rel="noopener">Breathe Accra</a>
+                        projects, which monitor urban air quality across 13 districts in Greater Accra.
+                    </p>
                 </div>
             </section>
 
-            <!-- MEDIA / DOCUMENTARY -->
             <section id="media">
-                <div class="section-header">
-                    <div>
-                        <p class="eyebrow">In the Media</p>
-                        <h2 class="section-title">Featured Documentary</h2>
-                    </div>
-                </div>
-
-                <div class="media-layout">
-                    <div class="video-wrapper">
-                        <button type="button" id="playVideo" data-id="EFBPqyhtK8c" aria-label="Play documentary video">
-                            <img src="https://i.ytimg.com/vi/EFBPqyhtK8c/hqdefault.jpg" width="480" height="360" alt="Toxic Smoke, Fragile Lives documentary thumbnail" loading="lazy">
-                            <span class="play-btn" aria-hidden="true"></span>
-                        </button>
-                    </div>
-
-                    <div class="media-details">
-                        <span class="media-meta">3News · 6 October 2026</span>
+                <h2>In the Media</h2>
+                <article class="entry">
+                    <div class="meta">3News · 6 October 2026</div>
+                    <div class="entry-body">
                         <h3>Toxic Smoke, Fragile Lives</h3>
-                        <p class="media-credit">A documentary by Christian Yalley</p>
-                        <p class="media-desc">
+                        <p class="org">A documentary by Christian Yalley</p>
+                        <p>
                             I was featured as Data Manager for Breathe Accra, speaking about what our sensor
                             network has revealed about air pollution in Greater Accra, especially around
                             Agbogbloshie, and why denser monitoring is needed to inform air quality policy.
                         </p>
-                        <a href="https://www.youtube.com/watch?v=EFBPqyhtK8c" target="_blank" rel="noopener" class="inline-link">Watch on YouTube &rarr;</a>
-
-                        <div class="quote-cards">
+                        <a href="https://www.youtube.com/watch?v=EFBPqyhtK8c" target="_blank" rel="noopener" class="more">Watch on YouTube &rarr;</a>
+                        <div class="video">
+                            <button type="button" id="playVideo" data-id="EFBPqyhtK8c" aria-label="Play documentary video">
+                                <img src="https://i.ytimg.com/vi/EFBPqyhtK8c/hqdefault.jpg" width="480" height="360" alt="Toxic Smoke, Fragile Lives documentary thumbnail" loading="lazy">
+                                <span class="play" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <div class="thumbs quote-thumbs">
                             <img src="img/doc-sensors-thumb.webp" data-full="img/doc-sensors.webp" width="480" height="641" loading="lazy"
                                 alt="3News quote card: “We need to invest in more sensors because we need a very high spatial resolution to capture most of these pollution signatures to get rich enough data to actually improve our policy decisions with regards to air quality.” — Patrick Attey-Yeboah, Data Manager, Breathe Accra">
                             <img src="img/doc-agbogbloshie-thumb.webp" data-full="img/doc-agbogbloshie.webp" width="480" height="641" loading="lazy"
                                 alt="3News quote card: “Among all the districts and the areas we’ve been monitoring air quality, Agbogbloshie has been the most notorious, with almost every single day being above the WHO 15 micrograms per cubic metre; annual average also being above WHO average and even the Ghana EPA standard.” — Patrick Attey-Yeboah, Data Manager, Breathe Accra">
                         </div>
                     </div>
-                </div>
+                </article>
             </section>
 
-            <!-- PUBLICATIONS -->
             <section id="publications">
-                <div class="section-header">
-                    <div>
-                        <p class="eyebrow">Academic Output</p>
-                        <h2 class="section-title">Publications</h2>
-                    </div>
-                    <p class="section-note">* denotes first or co-first author.</p>
+                <h2>Publications</h2>
+                <p class="note">* denotes first or co-first author.</p>
+            <article class="entry">
+                <div class="meta">2026 · Environmental Epidemiology</div>
+                <div class="entry-body">
+                    <h3>Consumption of antioxidant-rich foods attenuates respiratory and cardiovascular health effects in a population highly exposed to air pollution</h3>
+                    <p class="authors">Amegah, A. K., Yeboah, K., Quarshie, E., Benjamin, D. O., Amonoo, P., <strong>Attey-Yeboah, P.</strong>, ... &amp; Kandala, N. B.</p>
+                    <a href="https://doi.org/10.1097/EE9.0000000000000477" target="_blank" rel="noopener" class="more">DOI &rarr;</a>
                 </div>
-
-                <div class="pub-grid">
-                    <article class="pub-item">
-                        <div class="pub-body">
-                            <div class="pub-top">
-                                <span class="pub-year">2026</span>
-                                <span class="pub-journal">Environmental Epidemiology</span>
-                            </div>
-                            <h3>Consumption of antioxidant-rich foods attenuates respiratory and cardiovascular health effects in a population highly exposed to air pollution</h3>
-                            <p class="pub-authors">Amegah, A. K., Yeboah, K., Quarshie, E., Benjamin, D. O., Amonoo, P., <strong>Attey-Yeboah, P.</strong>, ... &amp; Kandala, N. B.</p>
-                        </div>
-                        <div>
-                            <a href="https://doi.org/10.1097/EE9.0000000000000477" target="_blank" rel="noopener" class="inline-link">DOI &rarr;</a>
-                        </div>
-                    </article>
-
-                    <article class="pub-item">
-                        <div class="pub-body">
-                            <div class="pub-top">
-                                <span class="pub-year">2026</span>
-                                <span class="pub-journal">Environmental Research</span>
-                            </div>
-                            <h3>Spatial variability in the association of ambient PM2.5 exposure with acute respiratory infection among children in Sub-Saharan Africa</h3>
-                            <p class="pub-authors">Adjorlolo, P. K., <strong>Attey-Yeboah, P.*</strong>, Molitor, J., Coker, E. S., Aheto, J. M., &amp; Amegah, A. K.</p>
-                        </div>
-                        <div>
-                            <a href="https://doi.org/10.1016/j.envres.2026.124297" target="_blank" rel="noopener" class="inline-link">ScienceDirect &rarr;</a>
-                        </div>
-                    </article>
-
-                    <article class="pub-item">
-                        <div class="pub-body">
-                            <div class="pub-top">
-                                <span class="pub-year">2025</span>
-                                <span class="pub-journal">Environment International</span>
-                            </div>
-                            <h3>Spatial variability in the association of ambient PM2.5 exposure with child undernutrition in sub-Saharan Africa</h3>
-                            <p class="pub-authors"><strong>Attey-Yeboah, P.*</strong>, Adjorlolo, P. K., Aheto, J. M. K., Molitor, J., Coker, E. S., &amp; Amegah, A. K.</p>
-                        </div>
-                        <div>
-                            <a href="https://www.sciencedirect.com/science/article/pii/S0160412025007469" target="_blank" rel="noopener" class="inline-link">ScienceDirect &rarr;</a>
-                        </div>
-                    </article>
-
-                    <article class="pub-item">
-                        <div class="pub-body">
-                            <div class="pub-top">
-                                <span class="pub-year">2025</span>
-                                <span class="pub-journal">Environmental Science: Atmospheres</span>
-                            </div>
-                            <h3>Utility of low-cost sensor measurement for predicting ambient PM2.5 concentrations: evidence from a monitoring network in Accra, Ghana</h3>
-                            <p class="pub-authors"><strong>Attey-Yeboah, P.*</strong>, Afful, C., Yeboah, K., Korkpoe, C. H., Coker, E. S., Subramanian, R., &amp; Amegah, A. K.</p>
-                        </div>
-                        <div>
-                            <a href="https://pubs.rsc.org/en/content/articlehtml/2025/ea/d4ea00140k" target="_blank" rel="noopener" class="inline-link">RSC &rarr;</a>
-                        </div>
-                    </article>
+            </article>
+            <article class="entry">
+                <div class="meta">2026 · Environmental Research</div>
+                <div class="entry-body">
+                    <h3>Spatial variability in the association of ambient PM2.5 exposure with acute respiratory infection among children in Sub-Saharan Africa</h3>
+                    <p class="authors">Adjorlolo, P. K., <strong>Attey-Yeboah, P.*</strong>, Molitor, J., Coker, E. S., Aheto, J. M., &amp; Amegah, A. K.</p>
+                    <a href="https://doi.org/10.1016/j.envres.2026.124297" target="_blank" rel="noopener" class="more">ScienceDirect &rarr;</a>
                 </div>
+            </article>
+            <article class="entry">
+                <div class="meta">2025 · Environment International</div>
+                <div class="entry-body">
+                    <h3>Spatial variability in the association of ambient PM2.5 exposure with child undernutrition in sub-Saharan Africa</h3>
+                    <p class="authors"><strong>Attey-Yeboah, P.*</strong>, Adjorlolo, P. K., Aheto, J. M. K., Molitor, J., Coker, E. S., &amp; Amegah, A. K.</p>
+                    <a href="https://www.sciencedirect.com/science/article/pii/S0160412025007469" target="_blank" rel="noopener" class="more">ScienceDirect &rarr;</a>
+                </div>
+            </article>
+            <article class="entry">
+                <div class="meta">2025 · Environmental Science: Atmospheres</div>
+                <div class="entry-body">
+                    <h3>Utility of low-cost sensor measurement for predicting ambient PM2.5 concentrations: evidence from a monitoring network in Accra, Ghana</h3>
+                    <p class="authors"><strong>Attey-Yeboah, P.*</strong>, Afful, C., Yeboah, K., Korkpoe, C. H., Coker, E. S., Subramanian, R., &amp; Amegah, A. K.</p>
+                    <a href="https://pubs.rsc.org/en/content/articlehtml/2025/ea/d4ea00140k" target="_blank" rel="noopener" class="more">RSC &rarr;</a>
+                </div>
+            </article>
             </section>
 
-            <!-- TALKS -->
             <section id="talks">
-                <div class="section-header">
-                    <div>
-                        <p class="eyebrow">Posters, Presentations &amp; Webinars</p>
-                        <h2 class="section-title">Talks</h2>
-                    </div>
-                </div>
-
-                <div class="isee-feature">
-                    <div class="photo-strip">
-                        <img src="img/isee1-thumb.webp" data-full="img/isee1.webp" width="640" height="360" alt="ISEE 2026 presentation" loading="lazy">
-                        <img src="img/isee2-thumb.webp" data-full="img/isee2.webp" width="640" height="360" alt="ISEE 2026 presentation" loading="lazy">
-                        <img src="img/isee3-thumb.webp" data-full="img/isee3.webp" width="640" height="360" alt="ISEE 2026 presentation" loading="lazy">
-                        <img src="img/isee4-thumb.webp" data-full="img/isee4.webp" width="640" height="1136" alt="ISEE 2026 presentation" loading="lazy">
-                    </div>
-                    <div>
-                        <span class="media-meta">ISEE 2026 · Munich, Germany</span>
+                <h2>Talks, Posters &amp; Webinars</h2>
+                <article class="entry">
+                    <div class="meta">ISEE 2026 · Munich, Germany</div>
+                    <div class="entry-body">
                         <h3>Four presentations at the ISEE Annual Conference</h3>
-                        <ul class="isee-list">
+                        <ul class="list">
                             <li><strong>Symposium (S15):</strong> Utility of low-cost sensor measurement for prediction of air pollution concentrations and source apportionment — evidence from the Breathe Accra Project.</li>
                             <li><strong>Poster Discussion:</strong> Spatial variability in ambient PM2.5–child undernutrition effects in Sub-Saharan Africa: the moderating role of green spaces.</li>
                             <li><strong>Flash Talk (on behalf of Kelvin Yeboah):</strong> Consumption of antioxidant-rich foods attenuates respiratory and cardiovascular health effects in a population highly exposed to air pollution.</li>
                             <li><strong>Flash Talk (on behalf of Paul Adjorlolo):</strong> Spatial variability in ambient PM2.5–childhood respiratory infection in Sub-Saharan Africa: the moderating role of green space.</li>
                         </ul>
-                        <a href="mailto:niiatteyyeboah@gmail.com?subject=ISEE%202026%20Presentations" class="inline-link">Email for presentations &rarr;</a>
+                        <a href="mailto:niiatteyyeboah@gmail.com?subject=ISEE%202026%20Presentations" class="more">Email for presentations &rarr;</a>
+                        <div class="thumbs">
+                            <img src="img/isee1-thumb.webp" data-full="img/isee1.webp" width="640" height="360" alt="ISEE 2026 presentation" loading="lazy">
+                            <img src="img/isee2-thumb.webp" data-full="img/isee2.webp" width="640" height="360" alt="ISEE 2026 presentation" loading="lazy">
+                            <img src="img/isee3-thumb.webp" data-full="img/isee3.webp" width="640" height="360" alt="ISEE 2026 presentation" loading="lazy">
+                            <img src="img/isee4-thumb.webp" data-full="img/isee4.webp" width="640" height="1136" alt="ISEE 2026 presentation" loading="lazy">
+                        </div>
                     </div>
+                </article>
+            <article class="entry">
+                <div class="meta">6th DS-I Africa · Kenya 2026</div>
+                <div class="entry-body">
+                    <h3>Data Science for Maternal, Child &amp; Environmental Health</h3>
+                    <p>Co-presented the DICE GhanaAQ App and presented a poster on spatial variability in PM2.5 exposure effects on child undernutrition.</p>
+                    <a href="6th DSI Poster _Patrick.pdf" target="_blank" rel="noopener" class="more">View poster (PDF) &rarr;</a>
+                    <div class="thumbs"><img src="img/dsi1-thumb.webp" data-full="img/dsi1.webp" width="480" height="854" alt="DS-I Africa 6th Consortium Meeting" loading="lazy"></div>
                 </div>
-
-                <div class="talks-grid">
-                    <article class="talk-card">
-                        <img src="img/dsi1-thumb.webp" data-full="img/dsi1.webp" width="480" height="854" alt="DS-I Africa 6th Consortium Meeting" loading="lazy">
-                        <div class="talk-card-body">
-                            <span class="media-meta">6th DS-I Africa · Kenya 2026</span>
-                            <h3>Data Science for Maternal, Child &amp; Environmental Health</h3>
-                            <p>Co-presented the DICE GhanaAQ App and presented a poster on spatial variability in PM2.5 exposure effects on child undernutrition.</p>
-                            <a href="6th DSI Poster _Patrick.pdf" target="_blank" rel="noopener" class="inline-link">View poster (PDF) &rarr;</a>
-                        </div>
-                    </article>
-
-                    <article class="talk-card">
-                        <img src="img/icas-thumb.webp" data-full="img/icas.webp" width="640" height="480" alt="ICAS+CAMS-Net 2024" loading="lazy">
-                        <div class="talk-card-body">
-                            <span class="media-meta">ICAS+CAMS-Net · India 2024</span>
-                            <h3>Utility of low-cost sensor measurement for predicting ambient PM2.5</h3>
-                            <p>Focused on calibration of low-cost sensors using ML to bridge data gaps in African urban environments.</p>
-                            <a href="https://doi.org/10.1039/D4EA00140K" target="_blank" rel="noopener" class="inline-link">Read publication &rarr;</a>
-                        </div>
-                    </article>
-
-                    <article class="talk-card">
-                        <img src="img/atl-thumb.webp" data-full="img/atl.webp" width="640" height="456" alt="Joint ISEE/ISES 2025" loading="lazy">
-                        <div class="talk-card-body">
-                            <span class="media-meta">Joint ISEE/ISES · USA 2025</span>
-                            <h3>Spatial variability of ambient PM2.5 and child anemia in SSA</h3>
-                            <p>Integrated satellite-derived PM2.5 data with DHS survey results to identify critical spatial variations in health risk.</p>
-                            <a href="https://drive.google.com/file/d/1LV2_p1mX_fjNfspwcWKs78b6thZ2reHa/view" target="_blank" rel="noopener" class="inline-link">Slides &rarr;</a>
-                        </div>
-                    </article>
-
-                    <article class="talk-card">
-                        <img src="img/ises-thumb.webp" data-full="img/ises.webp" width="640" height="640" alt="ISES Webinar" class="contain" loading="lazy">
-                        <div class="talk-card-body">
-                            <span class="media-meta">ISES Webinar · Apr 2026</span>
-                            <h3>Spatial variability in association of PM2.5 with acute respiratory infection</h3>
-                            <p>Presented as part of the ISES Student &amp; New Researchers Lecture Series.</p>
-                            <a href="https://www.linkedin.com/posts/international-society-of-exposure-science_airpollution-childhealth-publichealth-activity-7448414942283714561-SlsO" target="_blank" rel="noopener" class="inline-link">LinkedIn post &rarr;</a>
-                        </div>
-                    </article>
+            </article>
+            <article class="entry">
+                <div class="meta">ICAS+CAMS-Net · India 2024</div>
+                <div class="entry-body">
+                    <h3>Utility of low-cost sensor measurement for predicting ambient PM2.5</h3>
+                    <p>Focused on calibration of low-cost sensors using ML to bridge data gaps in African urban environments.</p>
+                    <a href="https://doi.org/10.1039/D4EA00140K" target="_blank" rel="noopener" class="more">Read publication &rarr;</a>
+                    <div class="thumbs"><img src="img/icas-thumb.webp" data-full="img/icas.webp" width="640" height="480" alt="ICAS+CAMS-Net 2024" loading="lazy"></div>
                 </div>
+            </article>
+            <article class="entry">
+                <div class="meta">Joint ISEE/ISES · USA 2025</div>
+                <div class="entry-body">
+                    <h3>Spatial variability of ambient PM2.5 and child anemia in SSA</h3>
+                    <p>Integrated satellite-derived PM2.5 data with DHS survey results to identify critical spatial variations in health risk.</p>
+                    <a href="https://drive.google.com/file/d/1LV2_p1mX_fjNfspwcWKs78b6thZ2reHa/view" target="_blank" rel="noopener" class="more">Slides &rarr;</a>
+                    <div class="thumbs"><img src="img/atl-thumb.webp" data-full="img/atl.webp" width="640" height="456" alt="Joint ISEE/ISES 2025" loading="lazy"></div>
+                </div>
+            </article>
+            <article class="entry">
+                <div class="meta">ISES Webinar · Apr 2026</div>
+                <div class="entry-body">
+                    <h3>Spatial variability in association of PM2.5 with acute respiratory infection</h3>
+                    <p>Presented as part of the ISES Student &amp; New Researchers Lecture Series.</p>
+                    <a href="https://www.linkedin.com/posts/international-society-of-exposure-science_airpollution-childhealth-publichealth-activity-7448414942283714561-SlsO" target="_blank" rel="noopener" class="more">LinkedIn post &rarr;</a>
+                    <div class="thumbs"><img src="img/ises-thumb.webp" data-full="img/ises.webp" width="640" height="640" alt="ISES Webinar" class="contain" loading="lazy"></div>
+                </div>
+            </article>
             </section>
 
-            <!-- RESEARCH & SKILLS -->
             <section id="research">
-                <div class="section-header">
-                    <div>
-                        <p class="eyebrow">Methodology</p>
-                        <h2 class="section-title">Research &amp; Skills</h2>
-                    </div>
-                </div>
-
-                <div class="research-grid">
-                    <article class="research-card">
-                        <span class="research-num">01 / Exposure Science</span>
+                <h2>Research &amp; Skills</h2>
+                <article class="entry">
+                    <div class="meta">Exposure Science</div>
+                    <div class="entry-body">
                         <h3>Air quality monitoring &amp; source apportionment</h3>
                         <p>Developing high-resolution exposure models using low-cost sensors and ML algorithms (Random Forest, Gradient Boosting) across data-sparse African environments. Applies receptor-based source apportionment to characterise pollution sources for policy.</p>
-                    </article>
-
-                    <article class="research-card">
-                        <span class="research-num">02 / Epidemiology</span>
+                    </div>
+                </article>
+                <article class="entry">
+                    <div class="meta">Epidemiology</div>
+                    <div class="entry-body">
                         <h3>Spatial epidemiology &amp; child health</h3>
                         <p>Applying Bayesian hierarchical spatial models (BYM/BYM2 via R-INLA) to map disease risk across SSA. Works extensively with DHS data to quantify PM2.5 links to childhood stunting, wasting, anemia, and respiratory outcomes.</p>
-                    </article>
-
-                    <article class="research-card">
-                        <span class="research-num">03 / Computation</span>
+                    </div>
+                </article>
+                <article class="entry">
+                    <div class="meta">Computation</div>
+                    <div class="entry-body">
                         <h3>Statistical programming &amp; GIS</h3>
                         <p>Primarily R (INLA, spdep, tidyverse, sf, Shiny) and Python for ML pipelines and API integrations. Integrates satellite data (ACAG PM2.5, ERA5) with ground sensors via GIS for large-scale exposure assessment.</p>
-                    </article>
-                </div>
-
-                <div class="stack-bar">
-                    <span class="stack-label">Core Stack:</span>
-                    <span class="stack-chip">R · tidyverse · sf</span>
-                    <span class="stack-chip">R-INLA</span>
-                    <span class="stack-chip">Shiny</span>
-                    <span class="stack-chip">Python · Pandas</span>
-                    <span class="stack-chip">Scikit-learn</span>
-                    <span class="stack-chip">GIS</span>
-                    <span class="stack-chip">Satellite remote sensing</span>
-                    <span class="stack-chip">Google Earth Engine</span>
-                    <span class="stack-chip">Machine learning</span>
-                    <span class="stack-chip">DHS surveys</span>
-                    <span class="stack-chip">Clarity API</span>
-                    <span class="stack-chip">R package development</span>
-                </div>
+                    </div>
+                </article>
+                <p class="stack"><b>Core stack:</b> R · tidyverse · sf · R-INLA · Shiny · Python · Pandas · Scikit-learn · GIS · Satellite remote sensing · Google Earth Engine · Machine learning · DHS surveys · Clarity API · R package development</p>
             </section>
 
-            <!-- TOOLS -->
             <section id="tools">
-                <div class="section-header">
-                    <div>
-                        <p class="eyebrow">Featured Work</p>
-                        <h2 class="section-title">Tools &amp; Software</h2>
+                <h2>Tools &amp; Software</h2>
+                <article class="entry">
+                    <div class="meta">R Shiny · GhanaAQ Network</div>
+                    <div class="entry-body">
+                        <h3>Clarity Node-S QC Dashboard</h3>
+                        <dl class="facts">
+                            <dt>The problem</dt><dd>Managing high-frequency sensor data across 13 districts required manual, error-prone data cleaning and device health tracking.</dd>
+                            <dt>The solution</dt><dd>An interactive dashboard that fetches data via the Clarity API, applies custom QC algorithms, and maps device health spatially.</dd>
+                            <dt>The outcome</dt><dd>Automated maintenance reporting, cutting QA/QC time by over 60% and ensuring data integrity for researchers.</dd>
+                        </dl>
+                        <a href="https://ghanaaq.shinyapps.io/GhanaAQ-QC/" target="_blank" rel="noopener" class="more">Launch live dashboard &rarr;</a>
                     </div>
-                </div>
-
-                <article class="tool-box">
-                    <div class="tool-header">
-                        <div>
-                            <span class="media-meta">R Shiny · GhanaAQ Network</span>
-                            <h3>Clarity Node-S QC Dashboard</h3>
-                        </div>
-                        <a href="https://ghanaaq.shinyapps.io/GhanaAQ-QC/" target="_blank" rel="noopener" class="btn btn-primary">Launch live dashboard &rarr;</a>
-                    </div>
-
-                    <div class="tool-pillars">
-                        <div>
-                            <h4>The problem</h4>
-                            <p>Managing high-frequency sensor data across 13 districts required manual, error-prone data cleaning and device health tracking.</p>
-                        </div>
-                        <div>
-                            <h4>The solution</h4>
-                            <p>An interactive dashboard that fetches data via the Clarity API, applies custom QC algorithms, and maps device health spatially.</p>
-                        </div>
-                        <div>
-                            <h4>The outcome</h4>
-                            <p>Automated maintenance reporting, cutting QA/QC time by over 60% and ensuring data integrity for researchers.</p>
+                </article>
+                <article class="entry">
+                    <div class="meta">Live widget</div>
+                    <div class="entry-body">
+                        <h3>Breathe Accra air quality</h3>
+                        <div class="embed-wrap" id="breathe-embed">
+                            <iframe title="Breathe Accra air quality" src="http://69.163.249.46:8030/widgets/embed/5ba5ce0f-adf0-4013-843e-470a95b79f64" style="border:none;width:360px;max-width:100%;height:400px;" loading="lazy"></iframe>
+                            <div class="embed-fallback" hidden>
+                                <p>Live air quality readings from the Breathe Accra monitoring network.</p>
+                                <a href="http://69.163.249.46:8030/widgets/embed/5ba5ce0f-adf0-4013-843e-470a95b79f64" target="_blank" rel="noopener" class="more">Open live widget &rarr;</a>
+                            </div>
                         </div>
                     </div>
                 </article>
-
-                <article class="tool-box">
-                    <div class="tool-header">
-                        <div>
-                            <span class="media-meta">Live widget</span>
-                            <h3>Breathe Accra air quality</h3>
-                        </div>
-                    </div>
-                    <div class="embed-wrap" id="breathe-embed">
-                        <iframe title="Breathe Accra air quality" src="http://69.163.249.46:8030/widgets/embed/5ba5ce0f-adf0-4013-843e-470a95b79f64" style="border:none;width:360px;max-width:100%;height:400px;" loading="lazy"></iframe>
-                        <div class="embed-fallback" hidden>
-                            <p>Live air quality readings from the Breathe Accra monitoring network.</p>
-                            <a href="http://69.163.249.46:8030/widgets/embed/5ba5ce0f-adf0-4013-843e-470a95b79f64" target="_blank" rel="noopener" class="btn btn-primary">Open live widget &rarr;</a>
-                        </div>
-                    </div>
-                    <script>
-                        /* The widget server is HTTP-only. Browsers block HTTP frames on HTTPS pages,
-                           so on HTTPS show a link that opens the widget in a new tab instead. */
-                        (function () {
-                            if (location.protocol !== 'https:') return;
-                            var box = document.getElementById('breathe-embed');
-                            if (!box) return;
-                            box.querySelector('iframe').hidden = true;
-                            box.querySelector('.embed-fallback').hidden = false;
-                        })();
-                    </script>
-                </article>
-
-                <article class="tool-box tool-box-wip">
-                    <div class="tool-header">
-                        <div>
-                            <span class="media-meta">R package · Open source</span>
-                            <h3>svyexpo <span class="wip-badge">Work in progress</span></h3>
-                        </div>
-                        <a href="https://github.com/niiattey/svyexpo" target="_blank" rel="noopener" class="btn btn-secondary">View on GitHub &rarr;</a>
-                    </div>
-
-                    <div class="tool-pillars">
-                        <div>
-                            <h4>The problem</h4>
-                            <p>Linking survey data such as DHS to environmental exposures requires assigning exposure around each survey location and over the right time windows, which is repeated work in every project.</p>
-                        </div>
-                        <div>
-                            <h4>The approach</h4>
-                            <p>An R package for exposure assignment and assessment. You supply your own survey data and rasters, boundaries come from the public GADM database, and exposure is assigned within user-defined buffers.</p>
-                        </div>
-                        <div>
-                            <h4>Where it stands</h4>
-                            <p>Under active development. The current scope covers prenatal, postnatal and cumulative exposure windows. Spatial modelling will be added later.</p>
-                        </div>
+                <article class="entry">
+                    <div class="meta">R package · Open source</div>
+                    <div class="entry-body">
+                        <h3>svyexpo <span class="wip">Work in progress</span></h3>
+                        <dl class="facts">
+                            <dt>The problem</dt><dd>Linking survey data such as DHS to environmental exposures requires assigning exposure around each survey location and over the right time windows, which is repeated work in every project.</dd>
+                            <dt>The approach</dt><dd>An R package for exposure assignment and assessment. You supply your own survey data and rasters, boundaries come from the public GADM database, and exposure is assigned within user-defined buffers.</dd>
+                            <dt>Where it stands</dt><dd>Under active development. The current scope covers prenatal, postnatal and cumulative exposure windows. Spatial modelling will be added later.</dd>
+                        </dl>
+                        <a href="https://github.com/niiattey/svyexpo" target="_blank" rel="noopener" class="more">View on GitHub &rarr;</a>
                     </div>
                 </article>
             </section>
 
-            <!-- EXPERIENCE & EDUCATION -->
             <section id="experience">
-                <div class="career-grid">
-                    <div>
-                        <div class="section-header">
-                            <div>
-                                <p class="eyebrow">Track Record</p>
-                                <h2 class="section-title">Experience</h2>
-                            </div>
-                        </div>
-
-                        <div class="career-list">
-                            <article class="career-item">
-                                <div class="career-logo"><img src="img/logo-amegah.webp" width="240" height="228" alt="" loading="lazy"></div>
-                                <div>
-                                    <span class="media-meta">2022 – Present</span>
-                                    <h3>Research Assistant</h3>
-                                    <p class="career-org">Amegah Research Group (UCC) · DICE Project</p>
-                                    <p class="career-desc">Spatial epidemiology of PM2.5 and child health outcomes, multi-temporal LUR model development, and data harmonisation across SSA DHS datasets.</p>
-                                </div>
-                            </article>
-
-                            <article class="career-item">
-                                <div class="career-logo"><img src="img/logo-breathe-accra.webp" width="240" height="164" alt="" loading="lazy"></div>
-                                <div>
-                                    <span class="media-meta">2023 – Present</span>
-                                    <h3>Data Manager</h3>
-                                    <p class="career-org">Ghana Urban Air Quality &amp; Breathe Accra</p>
-                                    <p class="career-desc">Leading cleaning, validation, and spatial integration of high-frequency data from a network of Clarity Node-S sensors. Built QC pipelines and dashboards.</p>
-                                </div>
-                            </article>
-                        </div>
+                <h2>Experience</h2>
+                <article class="entry">
+                    <div class="meta">2022 – Present</div>
+                    <div class="entry-body">
+                        <h3>Research Assistant</h3>
+                        <p class="org">Amegah Research Group (UCC) · DICE Project</p>
+                        <p>Spatial epidemiology of PM2.5 and child health outcomes, multi-temporal LUR model development, and data harmonisation across SSA DHS datasets.</p>
                     </div>
-
-                    <div>
-                        <div class="section-header">
-                            <div>
-                                <p class="eyebrow">Academic Journey</p>
-                                <h2 class="section-title">Education</h2>
-                            </div>
-                        </div>
-
-                        <div class="career-list">
-                            <article class="career-item">
-                                <div class="career-logo"><img src="img/logo-ucc.webp" width="240" height="268" alt="" loading="lazy"></div>
-                                <div>
-                                    <span class="media-meta">Completed · 2026</span>
-                                    <h3>MPhil Epidemiology</h3>
-                                    <p class="career-org">University of Cape Coast, Ghana</p>
-                                    <p class="career-desc">Thesis: Spatial variability in the association of ambient PM2.5 exposure with child undernutrition in sub-Saharan Africa.</p>
-                                </div>
-                            </article>
-
-                            <article class="career-item">
-                                <div class="career-logo"><img src="img/logo-ucc.webp" width="240" height="268" alt="" loading="lazy"></div>
-                                <div>
-                                    <span class="media-meta">2017 – 2021</span>
-                                    <h3>BSc Biomedical Sciences</h3>
-                                    <p class="career-org">University of Cape Coast, Ghana</p>
-                                    <p class="career-desc">Foundational training providing the biomedical grounding that underpins my approach to environmental health research.</p>
-                                </div>
-                            </article>
-                        </div>
+                </article>
+                <article class="entry">
+                    <div class="meta">2023 – Present</div>
+                    <div class="entry-body">
+                        <h3>Data Manager</h3>
+                        <p class="org">Ghana Urban Air Quality &amp; Breathe Accra</p>
+                        <p>Leading cleaning, validation, and spatial integration of high-frequency data from a network of Clarity Node-S sensors. Built QC pipelines and dashboards.</p>
                     </div>
-                </div>
+                </article>
             </section>
 
-            <!-- CONTACT -->
-            <section id="contact" class="contact-section">
-                <div class="contact-box">
-                    <div class="contact-copy">
-                        <p class="eyebrow">Get in Touch</p>
-                        <h2>Let's collaborate</h2>
-                        <p>I am actively seeking opportunities for research collaborations, webinars, and data science projects in environmental health — open to collaborations and talks.</p>
+            <section id="education">
+                <h2>Education</h2>
+                <article class="entry">
+                    <div class="meta">Completed · 2026</div>
+                    <div class="entry-body">
+                        <h3>MPhil Epidemiology</h3>
+                        <p class="org">University of Cape Coast, Ghana</p>
+                        <p>Thesis: Spatial variability in the association of ambient PM2.5 exposure with child undernutrition in sub-Saharan Africa.</p>
                     </div>
-                    <div class="contact-actions">
-                        <a href="mailto:niiatteyyeboah@gmail.com" class="btn btn-primary">Say hello</a>
-                        <a href="Patrick%20Attey-Yeboah%20CV.pdf" target="_blank" rel="noopener" class="btn btn-secondary">View CV</a>
-                        <a href="Patrick%20Attey-Yeboah%20CV.pdf" download="Patrick Attey-Yeboah CV.pdf" class="btn btn-secondary">Download CV</a>
-                        <a href="https://www.linkedin.com/in/patrick-attey-yeboah-43926a153/" target="_blank" rel="noopener" class="btn btn-secondary">Connect on LinkedIn</a>
+                </article>
+                <article class="entry">
+                    <div class="meta">2017 – 2021</div>
+                    <div class="entry-body">
+                        <h3>BSc Biomedical Sciences</h3>
+                        <p class="org">University of Cape Coast, Ghana</p>
+                        <p>Foundational training providing the biomedical grounding that underpins my approach to environmental health research.</p>
                     </div>
+                </article>
+            </section>
+
+            <section id="contact">
+                <h2>Contacts</h2>
+                <p class="prose" style="color:var(--text-2);margin:0">I am actively seeking opportunities for research collaborations, webinars, and data science projects in environmental health — open to collaborations and talks.</p>
+                <div class="contact-links">
+                    <a href="mailto:niiatteyyeboah@gmail.com">niiatteyyeboah@gmail.com</a>
+                    <a href="Patrick%20Attey-Yeboah%20CV.pdf" target="_blank" rel="noopener">View CV</a>
+                    <a href="Patrick%20Attey-Yeboah%20CV.pdf" download="Patrick Attey-Yeboah CV.pdf">Download CV</a>
+                    <a href="https://www.linkedin.com/in/patrick-attey-yeboah-43926a153/" target="_blank" rel="noopener">LinkedIn</a>
                 </div>
             </section>
 
         </div>
     </main>
 
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <span>&copy; <span class="year-now">2026</span> Patrick Attey-Yeboah · “Transforming data into actionable insights for healthier communities.”</span>
+    <footer>
+        <div class="wrap footer-inner">
+            <span>&copy; <span class="year-now">2026</span> Patrick Attey-Yeboah</span>
             <a href="mailto:niiatteyyeboah@gmail.com">niiatteyyeboah@gmail.com</a>
         </div>
     </footer>
@@ -1641,14 +571,13 @@
             });
         });
 
-        // Highlight active section in top navigation
+        // Active section in the nav
         var navLinks = document.querySelectorAll('.nav-links a');
         var spy = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (!entry.isIntersecting) return;
-                navLinks.forEach(function (a) {
-                    a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
-                });
+                var id = entry.target.id === 'education' ? 'experience' : entry.target.id;
+                navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
             });
         }, { rootMargin: '-25% 0px -65% 0px' });
         document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
@@ -1663,6 +592,16 @@
             this.replaceWith(f);
         });
 
+        // Breathe Accra widget: the server is HTTP-only, and browsers block HTTP frames on HTTPS pages,
+        // so on HTTPS show a link that opens the widget in a new tab instead.
+        (function () {
+            if (location.protocol !== 'https:') return;
+            var box = document.getElementById('breathe-embed');
+            if (!box) return;
+            box.querySelector('iframe').hidden = true;
+            box.querySelector('.embed-fallback').hidden = false;
+        })();
+
         // Lightbox
         var lb = document.getElementById('lightbox');
         var lbImg = document.getElementById('lightboxImg');
@@ -1674,9 +613,7 @@
             });
         });
         lb.addEventListener('click', function () { lb.classList.remove('open'); });
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') lb.classList.remove('open');
-        });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
 
         document.querySelectorAll('.year-now').forEach(function (el) { el.textContent = new Date().getFullYear(); });
     </script>
