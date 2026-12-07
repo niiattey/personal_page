@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Wrap · Make your year-in-research cards</title>
+<meta name="description" content="Turn your year of papers, talks, conferences and grants into a set of shareable story cards. Free, and everything stays in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research Wrap · Your year in research, as story cards">
+<meta property="og:description" content="Papers, talks, conferences, grants and milestones, turned into shareable 1080×1920 cards. Free, and nothing leaves your browser.">
+<meta property="og:url" content="https://niiattey.github.io/personal_page/wrap/">
+<meta property="og:image" content="https://niiattey.github.io/personal_page/wrap/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17140F">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful year-in-review, but the form is calm and practical
+   IDEA: a stack of story cards, like a printed set of year-end postcards
+   PICTURE: the live card deck itself, large, beside the form
+   COLOUR and TYPE: dusty sand, ink, one ember accent; Bricolage display over Inter, matching the original wrap
+   LAYOUT: form column + sticky deck on wide screens; deck first on phones */
+:root{color-scheme:light dark;--bg:light-dark(#F4EDE1,#14120E);--panel:light-dark(#FBF7F0,#1E1B16);--ink:light-dark(#17140F,#EDE3D1);--mute:light-dark(#5C5345,#B3A894);--line:light-dark(#D9CDB8,#3A352C);--acc:light-dark(#B23A12,#F0743E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding:14px max(5vw,16px);max-width:1400px;margin:0 auto;border-bottom:1px solid var(--line)}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.nav .brand{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;gap:10px}
+.nav .brand i{width:14px;height:14px;background:var(--acc);display:block}
+.nav .by{font-size:15px;color:var(--mute)}
+.nav .by:hover{color:var(--ink)}
+.hd{padding:clamp(24px,4vw,48px) max(5vw,16px) 8px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;max-width:1400px;margin:0 auto}
+.hd h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hd p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.b{min-height:44px;padding:0 18px;border:2px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+.b.p{background:var(--ink);color:var(--bg)}
+.b:disabled{opacity:.5;cursor:default}
+.note{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style>
+<nav class="nav" aria-label="Site"><a class="brand" href="./"><i aria-hidden="true"></i>Research Wrap</a><a class="by" href="https://niiattey.github.io/personal_page/">Made by Patrick Attey-Yeboah</a></nav>
+<header class="hd">
+<div>
+<h1>Make your Research Wrap</h1>
+<p>Fill in your year of papers, talks and grants. Your cards build as you type, add your own background photo if you like, then save each one as a 1080 × 1920 image for stories or a carousel.</p>
+<p class="note" id="srcNote">Filled with a sample wrap. Press Start blank to make yours.</p>
+</div>
+<div class="btns">
+<button class="b" id="blank" type="button">Start blank</button>
+<button class="b" id="example" type="button">Load example</button>
+</div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding:16px max(5vw,16px) 64px;max-width:1400px;margin:0 auto;align-items:start}
+.pv{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px;order:2}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{position:static;order:-1}}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:6px}
+.slot{flex:none;scroll-snap-align:center;overflow:hidden;width:calc(720px*var(--s,.5));height:calc(1280px*var(--s,.5));box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.slot .card{transform:scale(var(--s,.5));transform-origin:0 0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl .cnt{flex:1;text-align:center;font-weight:600;font-size:15px}
+.sq{width:44px;padding:0}
+.st{font-size:14px;color:var(--mute);min-height:1.5em;margin:0}
+</style>
+<main class="wrap">
+<section class="pv" aria-label="Your cards">
+<div class="deck" id="deck" tabindex="0" aria-label="Card preview, scroll sideways"></div>
+<div class="ctl">
+<button class="b sq" id="prev" type="button" aria-label="Previous card">‹</button>
+<span class="cnt" id="cnt">1 / 1</span>
+<button class="b sq" id="next" type="button" aria-label="Next card">›</button>
+</div>
+<div class="ctl">
+<button class="b p" id="saveOne" type="button" style="flex:1">Save this card</button>
+<button class="b" id="saveAll" type="button" style="flex:1">Save all cards</button>
+<button class="b" id="showAll" type="button" style="flex-basis:100%">Open as images (best on phones)</button>
+</div>
+<p class="st" id="st" role="status"></p>
+</section>
+
+<style>
+.fm{display:flex;flex-direction:column;gap:14px}
+details.sec{background:var(--panel);border:1px solid var(--line)}
+details.sec>summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{font-size:24px;font-weight:700}
+details.sec>summary span{font-size:14px;color:var(--mute)}
+details.sec[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:16px}
+.hint{margin:0;font-size:14px;color:var(--mute)}
+.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px 16px}
+.f{display:flex;flex-direction:column;gap:5px}
+.f.w{grid-column:1/-1}
+.f label{font-size:14px;font-weight:600}
+.f input,.f textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);min-height:44px}
+.f textarea{resize:vertical;min-height:72px;line-height:1.45}
+.lst{display:flex;flex-direction:column;gap:12px}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lh h3{font-size:19px;font-weight:700}
+.row{border:1px dashed var(--line);padding:14px;display:flex;flex-direction:column;gap:10px}
+.rh{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);font-weight:600}
+.x{min-height:44px;padding:0 12px;border:0;background:transparent;color:var(--acc);font-weight:600;cursor:pointer}
+.add{align-self:flex-start}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);cursor:pointer;font-size:15px}
+.sw input{width:20px;height:20px;accent-color:var(--ink)}
+.sw i{width:22px;height:22px;display:block}
+</style>
+<form class="fm" id="fm" autocomplete="off" novalidate></form>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(10,9,7,.88);z-index:50;overflow:auto;padding:24px max(4vw,16px);color:#EDE3D1}
+.ov[hidden]{display:none}
+.ov .oh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;max-width:1200px;margin:0 auto 18px}
+.ov .oh p{margin:0;max-width:60ch}
+.ov .b{border-color:#EDE3D1}
+.ov .ims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:16px;max-width:1200px;margin:0 auto}
+.ov img{width:100%;height:auto;display:block}
+#stage{position:fixed;left:-20000px;top:0}
+</style>
+<style>
+.ft{max-width:1400px;margin:0 auto;padding:28px max(5vw,16px) 48px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;color:var(--mute);font-size:15px}
+.ft p{margin:0;max-width:62ch}
+.ft a{color:var(--ink);font-weight:600}
+</style>
+<footer class="ft">
+<p><b style="color:var(--ink)">Private by design.</b> Everything you type or upload stays in your own browser. Nothing is sent to a server, and your draft is saved only on this device.</p>
+<p>Made by <a href="https://niiattey.github.io/personal_page/">Patrick Attey-Yeboah</a> · <a href="https://github.com/niiattey/personal_page/tree/main/wrap">Source on GitHub</a></p>
+</footer>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="Your card images">
+<div class="oh"><p>Your images are ready. Press and hold (phone) or right-click (computer) on a card to save it.</p><button class="b" id="ovx" type="button">Close</button></div>
+<div class="ims" id="ims"></div>
+</div>
+<div id="stage" aria-hidden="true"></div>
+
+<style>
+.card{width:720px;height:1280px;padding:60px;display:flex;flex-direction:column;gap:3em;overflow:hidden;font:10px/1.4 Inter,system-ui,sans-serif;text-align:left;box-sizing:border-box}
+.card *{margin:0;box-sizing:border-box}
+.card{position:relative}.card>.bgl{position:absolute;inset:0}.card>*:not(.bgl){position:relative}
+.bgp{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.bgp img{width:72px;height:128px;object-fit:cover;border:1px solid var(--line)}
+.f input[type=range]{padding:0;border:0;background:none;accent-color:var(--ink)}
+.card.dk{background-color:#17140F;color:#EDE3D1;background-image:radial-gradient(rgba(237,227,209,.10) 1.3px,transparent 1.7px);background-size:22px 22px}
+.card.lt{background-color:#EDE3D1;color:#17140F;background-image:radial-gradient(rgba(23,20,15,.09) 1.3px,transparent 1.7px);background-size:22px 22px}
+.card.ac{color:#17140F;background-image:radial-gradient(rgba(23,20,15,.12) 1.3px,transparent 1.7px);background-size:22px 22px}
+.card .D{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;line-height:1}
+.card .tp{display:flex;justify-content:space-between;gap:16px;font-size:1.4em;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.card.dk .m{color:#B9AE9B}.card.lt .m{color:#5C5345}
+.card .k{font-size:1.4em;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.card .c{display:flex;flex-direction:column}
+.card .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4em}
+.card .rl{border-top:2px solid currentColor;padding-top:1.3em;display:flex;flex-direction:column;gap:.5em}
+.card .hr{border-top:1px solid #4A443A;padding:1.6em 0;display:grid;grid-template-columns:15em minmax(0,1fr);gap:2em}
+.card.lt .hr{border-color:#C9BBA2}
+.card .end{margin-top:auto}
+.card ul,.card ol{padding-left:1.3em;display:flex;flex-direction:column;gap:.5em}
+.card .chip{padding:.6em 1em;font-size:1.7em;font-weight:600}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+{
+const KEY='research-wrap-v1';
+const THEMES={ember:{dk:'#F0743E',lt:'#B23A12',gr:'#E9774A',sw:'#E9774A'},gold:{dk:'#E8B04A',lt:'#8A5A00',gr:'#E8B04A',sw:'#E8B04A'},teal:{dk:'#7FB3A6',lt:'#2F6B5E',gr:'#8CC2B4',sw:'#7FB3A6'}};
+const S=[
+{id:'about',t:'About you',f:[['name','Your name'],['aff','Group, institution or city'],['year','Year'],['tagline','Your year in one line','ta']],theme:1},
+{id:'bg',t:'Background photo',h:'Optional. Add your own photo behind the cards, such as you at a conference or your field site. It is resized in your browser and never uploaded.',bg:1},
+{id:'papers',t:'Papers',h:'Leave both lists empty to skip this card.',l:[{k:'papers',t:'Published this year',max:4,f:[['journal','Journal'],['role','Your role or date'],['title','Title','ta'],['note','Short note']]},{k:'review',t:'Under review',max:5,f:[['text','Short description']]}],f:[['papersNote','Closing line, e.g. your career tally']]},
+{id:'talks',t:'Talks and conferences',h:'One row per event. The big number counts every talk and poster; leave it empty to count the rows.',f:[['talkCount','Total talks and posters','n'],['talksEnd','Closing line, e.g. countries visited']],l:[{k:'talks',t:'Events',max:7,f:[['when','When'],['event','Event'],['detail','What you did','ta']]}]},
+{id:'stage',t:'Biggest stage',h:'Your stand-out conference. Leave sessions empty to skip this card.',f:[['stEvent','Conference and city'],['stHead','Headline'],['stIntro','A sentence about it','ta'],['stEndK','Small label for the closing line'],['stEnd','Closing line','ta']],l:[{k:'sessions',t:'Sessions',max:4,f:[['type','Type, e.g. Symposium'],['title','Title or topic','ta']]}]},
+{id:'field',t:'On the ground',h:'Fieldwork, data, tools you built, and any media. Leave the headline empty to skip this card.',f:[['fdHead','Headline'],['fdIntro','A sentence of context','ta'],['mdK','Media label, e.g. On air · 6 October'],['mdT','Media title'],['mdX','Media description','ta']],l:[{k:'stats',t:'Numbers',max:4,f:[['num','Number'],['label','What it counts','ta']]}]},
+{id:'genre',t:'Top genre',h:'Leave the genre empty to skip this card. Lists take one item per line.',f:[['genre','Your top genre (field or method)'],['side','A side note','ta'],['tools','Top tools, one per line','ta'],['places','Top places, one per line','ta'],['collab','Collaborators, one per line','ta'],['repeat','On repeat all year']]},
+{id:'props',t:'Proposals',h:'Grants, fellowships and applications. Leave empty to skip this card.',f:[['propEnd','Closing line, e.g. status']],l:[{k:'props',t:'Proposals',max:6,f:[['funder','Funder or programme'],['title','What it is','ta']]}]},
+{id:'level',t:'Level up and next year',h:'Leave the persona empty to skip this card.',f:[['m1k','First milestone label, e.g. Completed'],['m1t','First milestone'],['m1n','Note'],['m2k','Second milestone label'],['m2t','Second milestone'],['m2n','Note'],['persona','Your research persona'],['personaLine','What it means','ta'],['next','Coming next year, one per line','ta'],['signoff','Sign-off line']]}
+];
+const EX={theme:'ember',name:'Patrick Attey-Yeboah',aff:'Amegah Research Group · UCC, Ghana',year:'2026',tagline:'A year of PM2.5, child health and sensors on the streets of Accra.',
+papers:[{journal:'Environmental Research',role:'Co-first author',title:'Spatial variability in the association of ambient PM2.5 exposure with acute respiratory infection among children in sub-Saharan Africa',note:'34 countries · led by Paul K. Adjorlolo'},{journal:'Environmental Epidemiology',role:'June 2026',title:'Consumption of antioxidant-rich foods attenuates respiratory and cardiovascular health effects in a population highly exposed to air pollution',note:'Your part: the air pollution exposure assignment'}],
+review:[{text:'PM2.5, green space and child undernutrition across 34 SSA countries (first author)'},{text:"Source apportionment from Accra's low-cost sensor network, NMF-Bootstrap framework"},{text:'DIMAP: food-environment change in Accra, geospatial analysis'}],
+papersNote:'Career tally: 4 published, 3 as first or co-first author.',
+talkCount:'9',talksEnd:'Passport stamps: Kenya, Germany.',
+talks:[{when:'March',event:'PANDA network',detail:'Led the Accra case study on monitoring across the city'},{when:'April',event:'ISES webinar',detail:'Student & New Researchers Lecture Series: PM2.5 and childhood respiratory infection'},{when:'May 16–22',event:'6th DS-I Africa Consortium Meeting, Kenya',detail:'Co-presented the GhanaAQ App with Gloria Langmatey, plus a poster on PM2.5, green space and child undernutrition'},{when:'Aug 30–Sep 2',event:'ISEE 2026, Munich',detail:'Symposium, poster discussion and two flash talks'},{when:'November',event:'MPhil thesis defense',detail:'PM2.5 and child undernutrition across sub-Saharan Africa'},{when:'December',event:'Bonus track: teaching',detail:'MPhil Environmental Health class, built on your own research'}],
+stEvent:'ISEE 2026 · Munich, Germany',stHead:'Four sets at one festival.',stIntro:"You flew in on a Travel Award, then took the stage for your own work and for two teammates who couldn't make it.",stEndK:'Fan favourite award',stEnd:'Most trusted voice in the room: two co-authors handed you their slides.',
+sessions:[{type:'Symposium S15',title:'Low-cost sensors for predicting PM2.5 and finding its sources: the Breathe Accra Project'},{type:'Poster discussion',title:'PM2.5 and child undernutrition in sub-Saharan Africa: does green space soften the blow?'},{type:'Flash talk · for Kelvin Yeboah',title:'Antioxidant-rich foods and air pollution among street vendors in Accra'},{type:'Flash talk · for Paul Adjorlolo',title:'PM2.5, green space and childhood respiratory infection'}],
+fdHead:'Meanwhile, the sensors never slept.',fdIntro:'As Data Manager for GhanaAQ and Breathe Accra, you kept the network honest all year.',
+stats:[{num:'~67',label:'Clarity Node-S sensors in schools, markets, hospitals and lorry stations'},{num:'22+',label:'districts across Ghana, 15 of them in Greater Accra'},{num:'1',label:'BAM-1022 reference monitor behind your in-house correction factor'},{num:'Live',label:'QC dashboard on shinyapps.io, with data flowing to OpenAQ'}],
+mdK:'On air · 6 October',mdT:'“Toxic Smoke, Fragile Lives”',mdX:'A 3News documentary by Christian Yalley. You spoke for the Ghana Urban Air Quality Project about sensor data around Agbogbloshie and the case for denser monitoring.',
+genre:'Bayesian spatial epidemiology',side:'with a strong side of machine-learning exposure models.',tools:'R-INLA, BYM2 on repeat\nGoogle Earth Engine\nLightGBM, XGBoost, RF\nR Shiny dashboards\nClarity API',places:'34 countries of sub-Saharan Africa\nGreater Accra, sensor by sensor\nKampala, via the DICE Aim 2 LUR\nAgbogbloshie, on camera and in a proposal',collab:'Prof. A. Kofi Amegah\nPaul K. Adjorlolo\nKelvin Yeboah\nGloria Langmatey\nEvans Quarshie\nEric S. Coker\nJohn Molitor\nJustice M. K. Aheto',repeat:'PM2.5. Every single month.',
+props:[{funder:'EPIC Air Quality Fund',title:'Smart Accra Framework: monitoring in all 29 GAMA districts'},{funder:'Pb Action',title:'Airborne lead around a battery recycler in Agbogbloshie'},{funder:'Impact Footprints Africa · SCAWS',title:'Air quality monitoring in 6 Accra secondary schools'},{funder:'Africa Clean Air Network & HEI',title:'Future Leaders Fellowship application'},{funder:'DICE extension',title:'Drought and heat, through food insecurity, to childhood ARI in Ghana'}],propEnd:'Status: waiting on the funders. The cliffhanger carries over to 2027.',
+m1k:'Completed',m1t:'MPhil Epidemiology',m1n:'Thesis defended in November',m2k:'Unlocked',m2t:'PhD Epidemiology',m2n:'UCC School of Public Health, from November',persona:'The Exposure Architect',personaLine:'You build the pollution surface first, from satellites, sensors and models, then ask who it lands on. Thirty-four countries one week, one Agbogbloshie fenceline the next.',next:'The DICE Aim 2 LUR manuscript for Accra and Kampala\nRIPE follow-up exposure checks\nThree review decisions and five funding decisions\nsvyexpo and the Composite Greenness Index, back from pause',signoff:'Same time next year. Cleaner air, hopefully.'};
+const blank=()=>({theme:'ember',bgWhere:'cover',bgDim:'55',year:String(new Date().getFullYear()),papers:[],review:[],talks:[],sessions:[],stats:[],props:[]});
+const clone=o=>JSON.parse(JSON.stringify(o));
+let st=null,fromEx=true;
+try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);st=o.st;fromEx=!!o.ex}}catch(e){}
+if(!st)st=clone(EX);
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const v=k=>String(st[k]??'').trim();
+const lines=k=>v(k).split('\n').map(x=>x.trim()).filter(Boolean);
+const rows=(k,need)=>(st[k]||[]).filter(r=>need.some(f=>String(r[f]??'').trim()));
+const W=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
+
+/* ---------- form ---------- */
+const fm=document.getElementById('fm');
+const field=(id,label,type,val,attrs)=>{
+ const a=`id="${id}" ${attrs}`;
+ const inp=type==='ta'?`<textarea ${a} rows="3">${esc(val)}</textarea>`:`<input ${a} type="${type==='n'?'number':'text'}" ${type==='n'?'min="0" inputmode="numeric"':''} value="${esc(val)}">`;
+ return `<div class="f${type==='ta'?' w':''}"><label for="${id}">${esc(label)}</label>${inp}</div>`};
+const listHTML=(L)=>{
+ const items=st[L.k]||[];
+ return `<div class="lst" data-list="${L.k}"><div class="lh"><h3>${esc(L.t)}</h3><span class="hint">${items.length} of ${L.max}</span></div>`+
+ items.map((r,i)=>`<div class="row"><div class="rh"><span>${i+1}</span><button class="x" type="button" data-del="${L.k}" data-i="${i}">Remove</button></div><div class="fs">`+
+  L.f.map(([f,lab,t])=>field(`${L.k}-${i}-${f}`,lab,t,r[f],`data-l="${L.k}" data-i="${i}" data-f="${f}"`)).join('')+`</div></div>`).join('')+
+ (items.length<L.max?`<button class="b add" type="button" data-add="${L.k}">Add ${esc(L.t.toLowerCase().replace(/s$/,''))}</button>`:'')+`</div>`};
+const secBody=(s)=>{
+ let h=s.h?`<p class="hint">${esc(s.h)}</p>`:'';
+ if(s.theme)h+=`<div class="f"><span style="font-size:14px;font-weight:600">Accent colour</span><div class="sw" role="radiogroup">`+Object.entries(THEMES).map(([k,t])=>`<label><input type="radio" name="theme" value="${k}" ${st.theme===k?'checked':''}><i style="background:${t.sw}"></i>${k[0].toUpperCase()+k.slice(1)}</label>`).join('')+`</div></div>`;
+ if(s.bg){
+  h+=`<div class="bgp">${st.bg?`<img src="${st.bg}" alt="Your background photo">`:''}<div class="f"><label for="bgFile">${st.bg?'Change photo':'Choose a photo'}</label><input id="bgFile" type="file" accept="image/*"></div>${st.bg?`<button class="x" type="button" id="bgDel">Remove photo</button>`:''}</div>`;
+  if(st.bg){const w=st.bgWhere||'cover',d=st.bgDim||'55';
+   h+=`<div class="f"><span style="font-size:14px;font-weight:600">Use it on</span><div class="sw" role="radiogroup"><label><input type="radio" name="bgWhere" value="cover" ${w==='cover'?'checked':''}>Cover only</label><label><input type="radio" name="bgWhere" value="all" ${w==='all'?'checked':''}>All cards</label></div></div>`+
+   `<div class="f"><label for="f-bgDim">Darken the photo so text stays readable: <span id="dimV">${esc(d)}</span>%</label><input id="f-bgDim" type="range" min="15" max="90" step="5" value="${esc(d)}" data-k="bgDim"></div>`}
+ }
+ if(s.f)h+=`<div class="fs">`+s.f.map(([k,lab,t])=>field(`f-${k}`,lab,t,st[k],`data-k="${k}"`)).join('')+`</div>`;
+ if(s.l)h+=s.l.map(listHTML).join('');
+ return h};
+const buildForm=()=>{fm.innerHTML=S.map((s,i)=>`<details class="sec" id="sec-${s.id}" ${i<2?'open':''}><summary><h2>${esc(s.t)}</h2><span>Edit</span></summary><div class="body">${secBody(s)}</div></details>`).join('')};
+const rebuildSec=(id)=>{const s=S.find(x=>x.l&&x.l.some(L=>L.k===id));const el=document.querySelector(`#sec-${s.id} .body`);el.innerHTML=secBody(s)};
+
+/* ---------- cards ---------- */
+const A=()=>THEMES[st.theme]||THEMES.ember;
+const top=(cls,label,n)=>`<div class="tp m"><span>${n?String(n).padStart(2,'0')+' · ':''}${esc(label)}</span><span>Research Wrap ${esc(v('year'))}</span></div>`;
+const C={};
+C.cover=()=>{const t=A(),stats=[[rows('papers',['title']).length,'papers out this year','paper out this year'],[rows('review',['text']).length,'manuscripts under review','manuscript under review'],[talkN(),'talks and posters presented','talk or poster presented'],[rows('props',['funder','title']).length,'proposals written','proposal written']].filter(x=>x[0]>0);
+ return `<div class="card dk" style="justify-content:space-between"><div class="tp m"><span>${esc(v('aff'))}</span></div>
+ <div class="c" style="gap:.8em"><p class="D" style="font-weight:800;font-size:25em;line-height:.86;letter-spacing:-.04em;color:${t.dk}">${esc(v('year'))}</p><h2 class="D" style="font-weight:700;font-size:7.6em">Research Wrap</h2><p style="margin-top:1.2em;font-size:2.6em;font-weight:500">${esc(v('name'))}</p><p class="m" style="font-size:1.9em;line-height:1.45">${esc(v('tagline'))}</p></div>
+ <div class="g2">${stats.map(([n,p,s1])=>`<div class="rl"><span class="D" style="font-weight:800;font-size:6.4em">${n}</span><span class="m" style="font-size:1.7em">${n===1?s1:p}</span></div>`).join('')}</div></div>`};
+C.papers=(n)=>{const P=rows('papers',['title']),R=rows('review',['text']);if(!P.length&&!R.length)return '';const t=A();
+ const head=P.length?`${P.length<=10?W[P.length]:P.length} paper${P.length>1?'s':''} dropped this year.`:'Big things in the review queue.';
+ return `<div class="card lt">${top('lt','Papers',n)}<h2 class="D" style="font-weight:800;font-size:6.6em;line-height:.98">${esc(head)}</h2>
+ ${P.length?`<div class="c" style="gap:2.2em">${P.map(p=>`<div class="rl"><div style="display:flex;justify-content:space-between;gap:12px;font-size:1.4em;font-weight:600;letter-spacing:.06em;text-transform:uppercase"><span>${esc(p.journal)}</span><span style="color:${t.lt}">${esc(p.role)}</span></div><p class="D" style="font-weight:700;font-size:2.5em;line-height:1.18;letter-spacing:0">${esc(p.title)}</p>${p.note?`<p class="m" style="font-size:1.6em">${esc(p.note)}</p>`:''}</div>`).join('')}</div>`:''}
+ ${R.length?`<div style="background:#17140F;color:#EDE3D1;padding:2.8em" class="c"><div style="display:flex;align-items:baseline;gap:16px;margin-bottom:1.6em"><span class="D" style="font-weight:800;font-size:7.2em;line-height:.9;color:${t.dk}">${R.length}</span><span class="D" style="font-weight:700;font-size:2.8em">in the review queue</span></div><ul style="font-size:1.7em">${R.map(r=>`<li>${esc(r.text)}</li>`).join('')}</ul></div>`:''}
+ ${v('papersNote')?`<p class="end m" style="font-size:1.7em">${esc(v('papersNote'))}</p>`:''}</div>`};
+const talkN=()=>{const n=parseInt(v('talkCount'),10);return n>0?n:rows('talks',['event']).length};
+C.talks=(n)=>{const T=rows('talks',['event','detail']);if(!T.length)return '';const t=A(),N=talkN();
+ return `<div class="card dk">${top('dk','Talks & conferences',n)}<div style="display:flex;align-items:flex-end;gap:28px"><span class="D" style="font-weight:800;font-size:${N>99?14:20}em;line-height:.8;letter-spacing:-.04em;color:${t.dk}">${N}</span><h2 class="D" style="font-weight:700;font-size:4.4em;line-height:1.02">${N===1?'time':'times'} at the front of the room.</h2></div>
+ <div class="c">${T.map((r,i)=>`<div class="hr" style="${i===T.length-1?'border-bottom:1px solid #4A443A':''}"><span style="font-size:1.5em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${t.dk}">${esc(r.when)}</span><div class="c" style="gap:.3em"><span style="font-size:2em;font-weight:600;line-height:1.25">${esc(r.event)}</span><span class="m" style="font-size:1.6em">${esc(r.detail)}</span></div></div>`).join('')}</div>
+ ${v('talksEnd')?`<p class="end m" style="font-size:1.7em">${esc(v('talksEnd'))}</p>`:''}</div>`};
+C.stage=(n)=>{const X=rows('sessions',['type','title']);if(!X.length)return '';const t=A();
+ return `<div class="card ac" style="background-color:${t.gr}"><div class="tp"><span>${String(n).padStart(2,'0')} · Biggest stage</span><span>Research Wrap ${esc(v('year'))}</span></div>
+ <div class="c" style="gap:1.2em">${v('stEvent')?`<p style="font-size:2em;font-weight:600">${esc(v('stEvent'))}</p>`:''}${v('stHead')?`<h2 class="D" style="font-weight:800;font-size:8em;line-height:.95">${esc(v('stHead'))}</h2>`:''}${v('stIntro')?`<p style="font-size:1.9em;line-height:1.45;margin-top:.4em">${esc(v('stIntro'))}</p>`:''}</div>
+ <div class="g2">${X.map((s,i)=>`<div class="c" style="gap:1em;padding:2.2em;${i<2?'background:#17140F;color:#EDE3D1':'background:#FAF5EC'}"><span class="k" style="font-size:1.3em;color:${i<2?'#F0A07E':'#7A2A0E'}">${esc(s.type)}</span><span class="D" style="font-weight:700;font-size:2em;line-height:1.2;letter-spacing:0">${esc(s.title)}</span></div>`).join('')}</div>
+ ${v('stEnd')?`<div class="end rl">${v('stEndK')?`<span class="k">${esc(v('stEndK'))}</span>`:''}<span class="D" style="font-weight:700;font-size:2.6em;line-height:1.18">${esc(v('stEnd'))}</span></div>`:''}</div>`};
+C.field=(n)=>{if(!v('fdHead'))return '';const t=A(),X=rows('stats',['num','label']);
+ return `<div class="card dk" style="gap:2.8em">${top('dk','On the ground',n)}<h2 class="D" style="font-weight:800;font-size:6.4em;line-height:.96">${esc(v('fdHead'))}</h2>${v('fdIntro')?`<p class="m" style="font-size:1.9em;line-height:1.45">${esc(v('fdIntro'))}</p>`:''}
+ ${X.length?`<div class="g2" style="gap:2.8em 2em">${X.map(s=>`<div class="rl"><span class="D" style="font-weight:800;font-size:7.6em;color:${t.dk}">${esc(s.num)}</span><span style="font-size:1.7em">${esc(s.label)}</span></div>`).join('')}</div>`:''}
+ ${v('mdT')?`<div class="end c" style="background:#EDE3D1;color:#17140F;padding:2.8em;gap:1em">${v('mdK')?`<span class="k" style="color:#8A3010">${esc(v('mdK'))}</span>`:''}<span class="D" style="font-weight:800;font-size:3.2em;line-height:1.05">${esc(v('mdT'))}</span>${v('mdX')?`<span style="font-size:1.7em;line-height:1.45">${esc(v('mdX'))}</span>`:''}</div>`:''}</div>`};
+C.genre=(n)=>{if(!v('genre'))return '';const t=A(),tl=lines('tools'),pl=lines('places'),co=lines('collab');
+ const col=(h,L)=>L.length?`<div class="c" style="gap:1.2em"><span class="k" style="border-bottom:2px solid #17140F;padding-bottom:.6em">${h}</span><ol style="font-size:1.8em">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:'';
+ return `<div class="card lt">${top('lt','Top genre',n)}<div class="c" style="gap:1em"><p class="m" style="font-size:1.9em;font-weight:600">Your top genre was</p><h2 class="D" style="font-weight:800;font-size:6.4em;line-height:.98;color:${t.lt}">${esc(v('genre'))}</h2>${v('side')?`<p style="font-size:1.8em">${esc(v('side'))}</p>`:''}</div>
+ ${tl.length||pl.length?`<div class="g2" style="gap:2.4em">${col('Top tools',tl)}${col('Top places',pl)}</div>`:''}
+ ${co.length?`<div class="c" style="gap:1.2em"><span class="k" style="border-bottom:2px solid #17140F;padding-bottom:.6em">Most frequent collaborators</span><div style="display:flex;flex-wrap:wrap;gap:10px">${co.map(x=>`<span class="chip" style="background:#17140F;color:#EDE3D1">${esc(x)}</span>`).join('')}</div></div>`:''}
+ ${v('repeat')?`<div class="end rl"><span class="k m">On repeat all year</span><span class="D" style="font-weight:800;font-size:4em;line-height:1.05">${esc(v('repeat'))}</span></div>`:''}</div>`};
+C.props=(n)=>{const X=rows('props',['funder','title']);if(!X.length)return '';const t=A();
+ return `<div class="card dk">${top('dk','Proposals',n)}<div style="display:flex;align-items:flex-end;gap:28px"><span class="D" style="font-weight:800;font-size:20em;line-height:.8;letter-spacing:-.04em;color:${t.dk}">${X.length}</span><h2 class="D" style="font-weight:700;font-size:4.4em;line-height:1.02">${X.length===1?'proposal or application written.':'proposals and applications written.'}</h2></div>
+ <div class="c">${X.map((r,i)=>`<div class="c" style="gap:.6em;padding:1.8em 0;border-top:1px solid #4A443A;${i===X.length-1?'border-bottom:1px solid #4A443A':''}"><span class="k" style="color:${t.dk}">${esc(r.funder)}</span><span style="font-size:2.1em;font-weight:600;line-height:1.3">${esc(r.title)}</span></div>`).join('')}</div>
+ ${v('propEnd')?`<p class="end m" style="font-size:1.7em">${esc(v('propEnd'))}</p>`:''}</div>`};
+C.level=(n)=>{if(!v('persona'))return '';const t=A(),nx=lines('next');
+ const ms=[['m1k','m1t','m1n'],['m2k','m2t','m2n']].filter(m=>v(m[1]));
+ return `<div class="card lt">${top('lt','Level up',n)}
+ ${ms.length?`<div class="g2">${ms.map(([k,ti,no])=>`<div class="rl"><span class="k m">${esc(v(k))}</span><span class="D" style="font-weight:800;font-size:3.8em;line-height:1.02">${esc(v(ti))}</span>${v(no)?`<span style="font-size:1.6em">${esc(v(no))}</span>`:''}</div>`).join('')}</div>`:''}
+ <div class="c" style="background:#17140F;color:#EDE3D1;padding:3.6em 3.2em;gap:1.4em"><span class="k" style="color:#B9AE9B">Your research persona</span><h2 class="D" style="font-weight:800;font-size:6.8em;line-height:.95;color:${t.dk}">${esc(v('persona'))}</h2>${v('personaLine')?`<p style="font-size:1.9em;line-height:1.5">${esc(v('personaLine'))}</p>`:''}</div>
+ ${nx.length?`<div class="c" style="gap:1.2em"><span class="k" style="border-bottom:2px solid #17140F;padding-bottom:.6em">Coming next year</span><ul style="font-size:1.8em">${nx.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ ${v('signoff')?`<p class="end D" style="font-weight:700;font-size:3em;line-height:1.15">${esc(v('signoff'))}</p>`:''}</div>`};
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+const addBg=(h,id)=>{if(!st.bg||!(st.bgWhere==='all'||id==='cover'))return h;
+ const m=h.match(/^<div class="card (dk|lt|ac)/);const kind=m?m[1]:'dk',a=Math.min(.95,Math.max(0,(+st.bgDim||55)/100));
+ const ov=kind==='dk'?hexA('#17140F',a):kind==='lt'?hexA('#EDE3D1',a):hexA(A().gr,a);
+ const L=`<div class="bgl" style="background-image:url(${st.bg});background-size:cover;background-position:center"></div><div class="bgl" style="background:${ov}"></div>`;
+ return h.replace(/^(<div class="card[^>]*>)/,'$1'+L)};
+const ORDER=['papers','talks','stage','field','genre','props','level'];
+
+const deck=document.getElementById('deck'),cnt=document.getElementById('cnt'),stEl=document.getElementById('st');
+let cards=[];
+const fit=(el)=>{let f=10;el.style.fontSize=f+'px';while(el.scrollHeight>el.clientHeight+1&&f>6.5){f-=.25;el.style.fontSize=f+'px'}return f};
+const render=()=>{
+ cards=[{id:'cover',h:C.cover()}];let n=1;
+ for(const id of ORDER){const h=C[id](n);if(h){cards.push({id,h});n++}}
+ cards.forEach(c=>{c.h=addBg(c.h,c.id)});
+ const keep=deck.scrollLeft;
+ deck.innerHTML=cards.map((c,i)=>`<div class="slot" data-i="${i}" aria-label="Card ${i+1} of ${cards.length}">${c.h}</div>`).join('');
+ const tight=[];
+ deck.querySelectorAll('.card').forEach((el,i)=>{if(fit(el)<10)tight.push(i+1)});
+ deck.scrollLeft=keep;
+ stEl.textContent=tight.length?`Text was shrunk to fit on card${tight.length>1?'s':''} ${tight.join(', ')}. Shorten it there for bigger type.`:'';
+ updCnt()};
+const scale=()=>{const w=deck.clientWidth||400,h=Math.max(420,innerHeight-230);const s=Math.min(w/720,h/1280,0.75);deck.style.setProperty('--s',s.toFixed(4))};
+const cur=()=>{const sl=deck.querySelector('.slot');if(!sl)return 0;return Math.round(deck.scrollLeft/(sl.offsetWidth+16))};
+const updCnt=()=>{cnt.textContent=`${Math.min(cur(),cards.length-1)+1} / ${cards.length}`};
+const go=d=>{const i=Math.max(0,Math.min(cards.length-1,cur()+d));const sl=deck.children[i];if(sl)deck.scrollTo({left:sl.offsetLeft-deck.offsetLeft,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+deck.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}if(e.key==='ArrowRight'){e.preventDefault();go(1)}});
+deck.addEventListener('scroll',()=>{clearTimeout(deck._t);deck._t=setTimeout(updCnt,80)});
+const ro=new ResizeObserver(scale);ro.observe(deck);addEventListener('resize',scale);
+
+/* ---------- state ---------- */
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,ex:fromEx}))}catch(e){try{localStorage.setItem(KEY,JSON.stringify({st:{...st,bg:''},ex:fromEx}))}catch(e2){}}};
+const note=document.getElementById('srcNote');
+const setNote=()=>{note.textContent=fromEx?'Filled with a sample wrap. Press Start blank to make yours.':'Your draft saves in this browser as you type.'};
+let rt;const later=()=>{clearTimeout(rt);rt=setTimeout(()=>{render();save()},180)};
+fm.addEventListener('input',e=>{const t=e.target;
+ if(t.type==='file')return;
+ if(t.name==='theme'){st.theme=t.value}
+ else if(t.name==='bgWhere'){st.bgWhere=t.value}
+ else if(t.dataset.k){st[t.dataset.k]=t.value}
+ else if(t.dataset.l){const L=st[t.dataset.l];const r=L&&L[+t.dataset.i];if(r)r[t.dataset.f]=t.value}
+ if(t.dataset.k==='bgDim'){const d=document.getElementById('dimV');if(d)d.textContent=t.value}
+ if(fromEx){fromEx=false;setNote()}
+ later()});
+fm.addEventListener('change',e=>{const t=e.target;if(t.id!=='bgFile'||!t.files||!t.files[0])return;
+ const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const M=1440,k=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  st.bg=c.toDataURL('image/jpeg',.85);st.bgWhere=st.bgWhere||'cover';st.bgDim=st.bgDim||'55';fromEx=false;setNote();rebuildBg();render();save()};
+  im.onerror=()=>{stEl.textContent='That file could not be read as an image. Try a JPG or PNG.'};im.src=fr.result};fr.readAsDataURL(t.files[0])});
+const rebuildBg=()=>{const el=document.querySelector('#sec-bg .body');el.innerHTML=secBody(S.find(x=>x.id==='bg'))};
+fm.addEventListener('click',e=>{if(e.target.id==='bgDel'){st.bg='';rebuildBg();render();save();return}
+ const a=e.target.closest('[data-add],[data-del]');if(!a)return;
+ if(a.dataset.add){const k=a.dataset.add;(st[k]=st[k]||[]).push({});rebuildSec(k);const ins=document.querySelectorAll(`[data-l="${k}"][data-i="${st[k].length-1}"]`);ins[0]&&ins[0].focus()}
+ else{const k=a.dataset.del;st[k].splice(+a.dataset.i,1);rebuildSec(k)}
+ fromEx=false;setNote();later()});
+fm.addEventListener('submit',e=>e.preventDefault());
+document.getElementById('blank').addEventListener('click',()=>{st=blank();fromEx=false;buildForm();render();save();setNote();document.getElementById('f-name').focus()});
+document.getElementById('example').addEventListener('click',()=>{st=clone(EX);fromEx=true;buildForm();render();save();setNote()});
+
+/* ---------- export ---------- */
+const stage=document.getElementById('stage'),ov=document.getElementById('ov'),ims=document.getElementById('ims');
+const fileBase=()=>(v('name')||'research').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-wrap-'+(v('year')||'');
+const shoot=async(i)=>{
+ if(!window.html2canvas)throw new Error('lib');
+ await document.fonts.ready;
+ const src=deck.querySelectorAll('.card')[i];
+ stage.innerHTML=src.outerHTML;const el=stage.firstElementChild;el.style.transform='none';
+ const cv=await html2canvas(el,{scale:1.5,backgroundColor:null,logging:false,scrollX:0,scrollY:0});
+ stage.innerHTML='';return cv};
+const toBlob=cv=>new Promise(r=>cv.toBlob(r,'image/png'));
+const showImgs=(list)=>{ims.innerHTML='';list.forEach(({cv,name})=>{const im=new Image();im.src=cv.toDataURL('image/png');im.alt=name;ims.appendChild(im)});ov.hidden=false;document.getElementById('ovx').focus()};
+const run=async(idx,view)=>{
+ const bs=['saveOne','saveAll','showAll'].map(i=>document.getElementById(i));bs.forEach(b=>b.disabled=true);
+ const out=[];
+ try{
+  for(const i of idx){stEl.textContent=`Drawing card ${i+1} of ${cards.length}…`;const cv=await shoot(i);out.push({cv,name:`${fileBase()}-${String(i+1).padStart(2,'0')}-${cards[i].id}.png`})}
+  if(view){stEl.textContent='';showImgs(out);return}
+  let saved=0;
+  for(const o of out){try{const b=await toBlob(o.cv);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=o.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);saved++;await new Promise(r=>setTimeout(r,350))}catch(e){break}}
+  if(saved===out.length){stEl.textContent=saved>1?`Saved ${saved} cards.`:'Card saved.'}
+  else{stEl.textContent='Your browser blocked the download, so the images are open to save by hand.';showImgs(out)}
+ }catch(e){stEl.textContent=e.message==='lib'?'The image tool hasn’t loaded. Check your connection and try again.':'Something went wrong drawing the image. Try again.'}
+ finally{bs.forEach(b=>b.disabled=false);stage.innerHTML=''}};
+document.getElementById('saveOne').addEventListener('click',()=>run([Math.min(cur(),cards.length-1)]));
+document.getElementById('saveAll').addEventListener('click',()=>run(cards.map((_,i)=>i)));
+document.getElementById('showAll').addEventListener('click',()=>run(cards.map((_,i)=>i),true));
+document.getElementById('ovx').addEventListener('click',()=>{ov.hidden=true;ims.innerHTML=''});
+ov.addEventListener('keydown',e=>{if(e.key==='Escape'){ov.hidden=true;ims.innerHTML=''}});
+
+buildForm();setNote();scale();render();
+document.fonts&&document.fonts.ready.then(render);
+}
+</script>
+</body>
+</html>
