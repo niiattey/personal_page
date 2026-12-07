@@ -78,7 +78,7 @@
         :root[data-theme="dark"] { --bg:#0F1211; --surface:#171B19; --text:#F1F3F1; --text-2:#BAC1BC; --muted:#8B938E; --line:#2A302D; --panel:#1B201E; --accent:#79D4AD; --accent-2:#8FDDBB; --accent-soft:#1B2E26; --on-accent:#0B1A13; }
 
         *, *::before, *::after { box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+        html { font-size: 106.25%; scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
         body { margin: 0; font-family: var(--font); font-size: 1rem; font-weight: 400; line-height: 1.65; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
         img { max-width: 100%; display: block; }
         a { color: var(--accent); }
@@ -116,7 +116,7 @@
         h1 { margin: 0 0 .75rem; font-size: clamp(2.3rem, 4.4vw, 3.4rem); line-height: 1.08; font-weight: 500; letter-spacing: -0.025em; }
         .tagline { margin: 0 0 1.75rem; color: var(--accent-2); font-size: 1.05rem; }
         .statement { margin: 0 0 1.75rem; font-size: clamp(1.45rem, 2.5vw, 2rem); line-height: 1.3; font-weight: 400; letter-spacing: -0.015em; max-width: 52rem; }
-        .about p { margin: 0 0 1.1rem; max-width: 62rem; font-size: 1.1rem; font-weight: 300; line-height: 1.65; color: var(--text-2); }
+        .about p { margin: 0 0 1.1rem; max-width: 62rem; font-size: 1.18rem; font-weight: 300; line-height: 1.65; color: var(--text-2); }
         .about a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; }
         .label { margin: 1.75rem 0 .75rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
         .open-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
@@ -128,18 +128,18 @@
 
         /* Sections */
         section { margin-bottom: 4.5rem; }
-        h2 { margin: 0 0 1.5rem; font-size: 1.9rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
-        h3 { margin: 0; font-size: 1.1rem; line-height: 1.4; font-weight: 600; }
+        h2 { margin: 0 0 1.5rem; font-size: 2.05rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
+        h3 { margin: 0; font-size: 1.2rem; line-height: 1.4; font-weight: 600; }
         .sub { margin: -.75rem 0 1.5rem; color: var(--muted); font-size: .92rem; }
 
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); gap: 1.25rem; }
         .grid-2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr)); }
         .grid-3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
-        .card { background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.5rem 1.6rem; }
+        .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.5rem 1.6rem; }
         .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; }
-        .date { color: var(--accent-2); font-size: .92rem; text-align: right; flex-shrink: 0; max-width: 11rem; }
+        .date { color: var(--accent-2); font-size: .98rem; text-align: right; flex-shrink: 0; max-width: 11rem; }
         .year { color: var(--accent); font-weight: 700; }
-        .card p, .card li { color: var(--text-2); font-size: .94rem; line-height: 1.65; }
+        .card p, .card li { color: var(--text-2); font-size: 1rem; line-height: 1.65; }
         .card p { margin: .5rem 0 0; }
         .card .org { color: var(--accent-2); }
         .card .authors strong { color: var(--text); font-weight: 600; }
@@ -151,20 +151,18 @@
         dl.facts dt { color: var(--accent); font-weight: 700; } dl.facts dd { margin: 0; color: var(--text-2); }
         .wip { font-size: .72rem; border: 1px dashed var(--accent); border-radius: 999px; padding: .1rem .6rem; margin-left: .5rem; color: var(--accent); vertical-align: middle; font-weight: 500; }
 
-        .thumbs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
-        .thumbs img { height: 5rem; width: auto; border-radius: .6rem; border: 1px solid var(--line); cursor: zoom-in; }
-        .thumbs img.contain { background: #fff; }
-        .media-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem; align-items: start; }
+        .thumbs { display: grid; grid-template-columns: 1fr; gap: .6rem; margin-top: auto; padding-top: 1.1rem; }
+        .thumbs.two, .thumbs.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .thumbs img { display: block; width: 100%; height: 14rem; object-fit: cover; border-radius: .8rem; border: 1px solid var(--line); cursor: zoom-in; background: var(--panel); }
+        .thumbs.four img { height: 9rem; }
+        .thumbs.two img { height: 18rem; }
+        .thumbs img.contain { object-fit: contain; background: var(--panel); }
+        .media-card { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem; align-items: start; }
         .video { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: .9rem; overflow: hidden; }
         .video button { all: unset; display: block; width: 100%; height: 100%; cursor: pointer; position: relative; }
         .video img, .video iframe { width: 100%; height: 100%; object-fit: cover; border: 0; }
         .play { position: absolute; inset: 0; margin: auto; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: rgba(255,255,255,.92); }
         .play::after { content: ""; position: absolute; left: 1.4rem; top: 1.05rem; border-left: 1.05rem solid #111; border-top: .7rem solid transparent; border-bottom: .7rem solid transparent; }
-        .embed-wrap { margin-top: 1rem; }
-        .embed-wrap iframe { display: block; border-radius: .9rem; background: var(--panel); }
-        .embed-fallback[hidden], .embed-wrap iframe[hidden] { display: none; }
-        .embed-fallback { max-width: 22rem; padding: 1.1rem 1.25rem; border-radius: .9rem; background: var(--panel); }
-        .embed-fallback p { margin: 0 0 .5rem; }
 
         .pills { display: flex; flex-wrap: wrap; gap: .75rem; }
         .pill { display: inline-flex; align-items: center; gap: .9rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: .8rem 1.2rem; }
@@ -247,8 +245,8 @@
 
                     <div class="about" id="about">
                         <p>
-                            I am a first-year PhD student in Epidemiology at the University of Cape Coast. I hold an
-                            MPhil in Epidemiology from the Biomedical Sciences Department at the same university,
+                            I am a first-year PhD student in Epidemiology at the University of Cape Coast School of Public Health. I hold an
+                            MPhil in Epidemiology from the Department of Biomedical Sciences at the same university,
                             where I worked under the
                             <a href="https://dsi-africa.org/project/30" target="_blank" rel="noopener">DICE Project</a>
                             within the NIH DS-I Africa consortium led by
@@ -269,7 +267,7 @@
                             undernutrition and respiratory outcomes. On the applied side, I lead data management
                             and support sensor network operations for the GhanaAQ and
                             <a href="https://breatheaccra.org/" target="_blank" rel="noopener">Breathe Accra</a>
-                            projects, which monitor urban air quality across 13 districts in Greater Accra.
+                            projects, which monitor urban air quality across the 67 districts of the GhanaAQ network.
                         </p>
                     </div>
 
@@ -322,7 +320,7 @@
                 <article class="card">
                     <div class="card-head"><h3>Clarity Node-S QC Dashboard</h3><span class="date">R Shiny · GhanaAQ Network</span></div>
                     <dl class="facts">
-                        <dt>The problem</dt><dd>Managing high-frequency sensor data across 13 districts required manual, error-prone data cleaning and device health tracking.</dd>
+                        <dt>The problem</dt><dd>Managing high-frequency sensor data across 67 districts required manual, error-prone data cleaning and device health tracking.</dd>
                         <dt>The solution</dt><dd>An interactive dashboard that fetches data via the Clarity API, applies custom QC algorithms, and maps device health spatially.</dd>
                         <dt>The outcome</dt><dd>Automated maintenance reporting, cutting QA/QC time by over 60% and ensuring data integrity for researchers.</dd>
                     </dl>
@@ -336,16 +334,6 @@
                         <dt>Where it stands</dt><dd>Under active development. The current scope covers prenatal, postnatal and cumulative exposure windows. Spatial modelling will be added later.</dd>
                     </dl>
                     <a href="https://github.com/niiattey/svyexpo" target="_blank" rel="noopener" class="more">View on GitHub &rarr;</a>
-                </article>
-                <article class="card">
-                    <div class="card-head"><h3>Breathe Accra air quality</h3><span class="date">Live widget</span></div>
-                    <div class="embed-wrap" id="breathe-embed">
-                        <iframe title="Breathe Accra air quality" src="http://69.163.249.46:8030/widgets/embed/5ba5ce0f-adf0-4013-843e-470a95b79f64" style="border:none;width:360px;max-width:100%;height:400px;" loading="lazy"></iframe>
-                        <div class="embed-fallback" hidden>
-                            <p>Live air quality readings from the Breathe Accra monitoring network.</p>
-                            <a href="http://69.163.249.46:8030/widgets/embed/5ba5ce0f-adf0-4013-843e-470a95b79f64" target="_blank" rel="noopener" class="more">Open live widget &rarr;</a>
-                        </div>
-                    </div>
                 </article>
                 </div>
             </section>
@@ -362,18 +350,18 @@
                         <li><strong>Flash Talk (on behalf of Paul Adjorlolo):</strong> Spatial variability in ambient PM2.5–childhood respiratory infection in Sub-Saharan Africa: the moderating role of green space.</li>
                     </ul>
                     <a href="mailto:niiatteyyeboah@gmail.com?subject=ISEE%202026%20Presentations" class="more">Email for presentations &rarr;</a>
-                    <div class="thumbs">
+                    <div class="thumbs four">
                         <img src="img/isee1-thumb.webp" data-full="img/isee1.webp" width="640" height="360" alt="ISEE 2026 presentation" loading="lazy">
                         <img src="img/isee2-thumb.webp" data-full="img/isee2.webp" width="640" height="360" alt="ISEE 2026 presentation" loading="lazy">
                         <img src="img/isee3-thumb.webp" data-full="img/isee3.webp" width="640" height="360" alt="ISEE 2026 presentation" loading="lazy">
-                        <img src="img/isee4-thumb.webp" data-full="img/isee4.webp" width="640" height="1136" alt="ISEE 2026 presentation" loading="lazy">
+                        <img src="img/isee4-thumb.webp" data-full="img/isee4.webp" width="640" height="1136" alt="ISEE 2026 presentation" class="contain" loading="lazy">
                     </div>
                 </article>
                 <article class="card">
                     <div class="card-head"><h3>Data Science for Maternal, Child &amp; Environmental Health</h3><span class="date">6th DS-I Africa · Kenya 2026</span></div>
                     <p>Co-presented the DICE GhanaAQ App and presented a poster on spatial variability in PM2.5 exposure effects on child undernutrition.</p>
                     <a href="6th DSI Poster _Patrick.pdf" target="_blank" rel="noopener" class="more">View poster (PDF) &rarr;</a>
-                    <div class="thumbs"><img src="img/dsi1-thumb.webp" data-full="img/dsi1.webp" width="480" height="854" alt="DS-I Africa 6th Consortium Meeting" loading="lazy"></div>
+                    <div class="thumbs"><img src="img/dsi1-thumb.webp" data-full="img/dsi1.webp" width="480" height="854" alt="DS-I Africa 6th Consortium Meeting" class="contain" loading="lazy"></div>
                 </article>
                 <article class="card">
                     <div class="card-head"><h3>Utility of low-cost sensor measurement for predicting ambient PM2.5</h3><span class="date">ICAS+CAMS-Net · India 2024</span></div>
@@ -404,10 +392,10 @@
                         <p class="org">A documentary by Christian Yalley</p>
                         <p>I was featured as Data Manager for Breathe Accra, speaking about what our sensor network has revealed about air pollution in Greater Accra, especially around Agbogbloshie, and why denser monitoring is needed to inform air quality policy.</p>
                         <a href="https://www.youtube.com/watch?v=EFBPqyhtK8c" target="_blank" rel="noopener" class="more">Watch on YouTube &rarr;</a>
-                        <div class="thumbs">
-                            <img src="img/doc-sensors-thumb.webp" data-full="img/doc-sensors.webp" width="480" height="641" loading="lazy"
+                        <div class="thumbs two">
+                            <img class="contain" src="img/doc-sensors-thumb.webp" data-full="img/doc-sensors.webp" width="480" height="641" loading="lazy"
                                 alt="3News quote card: “We need to invest in more sensors because we need a very high spatial resolution to capture most of these pollution signatures to get rich enough data to actually improve our policy decisions with regards to air quality.” — Patrick Attey-Yeboah, Data Manager, Breathe Accra">
-                            <img src="img/doc-agbogbloshie-thumb.webp" data-full="img/doc-agbogbloshie.webp" width="480" height="641" loading="lazy"
+                            <img class="contain" src="img/doc-agbogbloshie-thumb.webp" data-full="img/doc-agbogbloshie.webp" width="480" height="641" loading="lazy"
                                 alt="3News quote card: “Among all the districts and the areas we’ve been monitoring air quality, Agbogbloshie has been the most notorious, with almost every single day being above the WHO 15 micrograms per cubic metre; annual average also being above WHO average and even the Ghana EPA standard.” — Patrick Attey-Yeboah, Data Manager, Breathe Accra">
                         </div>
                     </div>
@@ -442,6 +430,7 @@
                 <h2 style="margin-top:3rem">Languages &amp; Tools</h2>
                 <p class="lead">Expertise in:</p>
                 <div class="pills">
+                <span class="pill"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z"/><path d="M3.5 7.2L12 12l8.5-4.8M12 12v9.5"/></svg>Data science</span>
                 <span class="pill"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z"/><path d="M3.5 7.2L12 12l8.5-4.8M12 12v9.5"/></svg>R · tidyverse · sf</span>
                 <span class="pill"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z"/><path d="M3.5 7.2L12 12l8.5-4.8M12 12v9.5"/></svg>R-INLA</span>
                 <span class="pill"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z"/><path d="M3.5 7.2L12 12l8.5-4.8M12 12v9.5"/></svg>Shiny</span>
@@ -461,7 +450,7 @@
                 <h2>Professional Roles</h2>
                 <div class="grid grid-2">
                 <article class="card">
-                    <div class="card-head"><h3>Research Assistant</h3><span class="date">2022 – Present</span></div>
+                    <div class="card-head"><h3>Graduate Researcher</h3><span class="date">2022 – Present</span></div>
                     <p class="org">Amegah Research Group (UCC) · DICE Project</p>
                     <p>Spatial epidemiology of PM2.5 and child health outcomes, multi-temporal LUR model development, and data harmonisation across SSA DHS datasets.</p>
                 </article>
@@ -573,16 +562,6 @@
             f.allowFullscreen = true;
             this.replaceWith(f);
         });
-
-        // Breathe Accra widget: the server is HTTP-only, and browsers block HTTP frames on HTTPS pages,
-        // so on HTTPS show a link that opens the widget in a new tab instead.
-        (function () {
-            if (location.protocol !== 'https:') return;
-            var box = document.getElementById('breathe-embed');
-            if (!box) return;
-            box.querySelector('iframe').hidden = true;
-            box.querySelector('.embed-fallback').hidden = false;
-        })();
 
         // Lightbox
         var lb = document.getElementById('lightbox');
